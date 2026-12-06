@@ -16758,35 +16758,41 @@ document.getElementById('collectSelectedBtn').addEventListener('click', async ()
     if (error) throw error;
     
     // ✅ Send Telegram notification with store names
-    if (telegramAccounts && checkData.length > 0) {
-      // Group by store
-      const storeGroups = {};
-      checkData.forEach(item => {
-        const storeName = getStoreName(item.store);
-        if (!storeGroups[storeName]) {
-          storeGroups[storeName] = { total: 0, count: 0, items: [] };
-        }
-        const total = (parseFloat(item.cash_actual) || 0) + (parseFloat(item.card_actual) || 0) + 
-                     (parseFloat(item.qr_actual) || 0) + (parseFloat(item.alipay_actual) || 0);
-        storeGroups[storeName].total += total;
-        storeGroups[storeName].count++;
-        storeGroups[storeName].items.push(item);
-      });
-      
-      let message = `✅ CASH COLLECTED\n`;
-      message += `👤 By: ${currentEmployee?.name || 'Unknown'}\n`;
-      message += `🕐 Time: ${new Date().toLocaleString()}\n━━━━━━━━━━━━━━━━━━\n`;
-      
-      let grandTotal = 0;
-      for (const [storeName, data] of Object.entries(storeGroups)) {
-        message += `🏪 ${storeName}: RM ${data.total.toFixed(2)} (${data.count} settlements)\n`;
-        grandTotal += data.total;
-      }
-      message += `━━━━━━━━━━━━━━━━━━\n`;
-      message += `💰 GRAND TOTAL: RM ${grandTotal.toFixed(2)}`;
-      
-      sendTelegramMessage(message);
+    // ✅ Send Telegram notification - CASH ONLY (matches what was actually collected)
+if (telegramAccounts && checkData.length > 0) {
+  const storeGroups = {};
+
+  checkData.forEach(item => {
+    const storeName = getStoreName(item.store);
+    const cashAmount = parseFloat(item.cash_actual) || 0;
+
+    if (!storeGroups[storeName]) {
+      storeGroups[storeName] = { total: 0, count: 0, dates: [] };
     }
+    storeGroups[storeName].total += cashAmount;
+    storeGroups[storeName].count++;
+    storeGroups[storeName].dates.push(
+      `${new Date(item.date).toLocaleDateString()} (RM ${cashAmount.toFixed(2)})`
+    );
+  });
+
+  let message = `✅ CASH COLLECTED\n`;
+  message += `👤 Collected by: ${currentEmployee?.name || 'Unknown'}\n`;
+  message += `🕐 Time: ${new Date().toLocaleString()}\n`;
+  message += `━━━━━━━━━━━━━━━━━━\n`;
+
+  let grandTotal = 0;
+  for (const [storeName, data] of Object.entries(storeGroups)) {
+    message += `🏪 ${storeName}: RM ${data.total.toFixed(2)} (${data.count} settlement${data.count > 1 ? 's' : ''})\n`;
+    data.dates.forEach(d => { message += `   • ${d}\n`; });
+    grandTotal += data.total;
+  }
+
+  message += `━━━━━━━━━━━━━━━━━━\n`;
+  message += `💵 TOTAL CASH COLLECTED: RM ${grandTotal.toFixed(2)}`;
+
+  sendTelegramMessage(message);
+}
     
     await showAlertModal('Success', `${selectedIds.length} settlement(s) marked as collected.`);
     await loadAllUnsettledCash();
