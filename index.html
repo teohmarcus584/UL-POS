@@ -2390,137 +2390,10 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
   background: rgba(59, 130, 246, 0.1);
   color: #3b82f6;
 }
-/* Non-admin date navigation */
-.nonadmin-date-arrow-btn {
-  background: transparent;
-  border: none;
-  font-size: 1.3rem;
-  cursor: pointer;
-  width: 40px;
-  height: 40px;
-  border-radius: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #2c3e66;
-  transition: 0.2s;
-}
-.nonadmin-date-arrow-btn:hover:not(:disabled) {
-  background: #e2e8f0;
-}
-.nonadmin-date-arrow-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.nonadmin-date-trigger-btn {
-  background: white;
-  border: 1px solid #e2e8f0;
-  padding: 10px 24px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-  transition: 0.15s;
-  color: #1e293b;
-  min-width: 180px;
-  justify-content: center;
-}
-.nonadmin-date-trigger-btn:hover {
-  background: #f8fafc;
-  transform: translateY(-1px);
-}
-.nonadmin-date-trigger-btn:active {
-  transform: translateY(1px);
-}
-/* Non-admin preset picker - Dashboard style */
-#nonAdminPresetPickerModal {
-  align-items: flex-end;
-  justify-content: center;
-}
-#nonAdminPresetPickerModal .modal-bottom {
-  background: white;
-  width: 100%;
-  max-width: 520px;
-  border-radius: 32px 32px 0 0;
-  padding: 24px 20px 32px;
-  transform: translateY(100%);
-  transition: transform 0.25s ease-out;
-  max-height: 85vh;
-  overflow-y: auto;
-  position: relative;
-}
-#nonAdminPresetPickerModal.active .modal-bottom {
-  transform: translateY(0);
-}
-
-.na-preset-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.na-preset-option {
-  background: #f8fafd;
-  padding: 16px 18px;
-  border-radius: 60px;
-  font-weight: 600;
-  font-size: 1rem;
-  text-align: center;
-  cursor: pointer;
-  border: 1px solid #eef2f8;
-  transition: all 0.2s ease;
-  color: #1e293b;
-}
-.na-preset-option:hover {
-  background: #eef2ff;
-  border-color: #2b6e9e;
-  transform: translateY(-1px);
-}
-.na-preset-option:active {
-  transform: scale(0.98);
-}
-.na-preset-option.active {
-  background: #eef2ff;
-  border-color: #2b6e9e;
-  color: #0f172a;
-  box-shadow: 0 2px 8px rgba(43,110,158,0.15);
-}
-
-.na-divider {
-  height: 1px;
-  background: #eef2f8;
-  margin: 12px 0;
-}
-
-.na-close-btn {
-  margin-top: 8px;
-  background: none;
-  border: 1px solid #cfdfed;
-  padding: 14px;
-  border-radius: 60px;
-  width: 100%;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  color: #1e293b;
-  transition: all 0.2s;
-}
-.na-close-btn:hover {
-  background: #f8fafc;
-}
-.na-close-btn:active {
-  transform: scale(0.98);
-}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
- <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+ 
 <body>
 <!-- Store Select Modal -->
 <div id="storeSelectModal" class="modal-overlay" style="display: flex;">
@@ -2692,119 +2565,12 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
 </div>
 
 <div id="printerModal" class="modal-overlay">
-  <div class="modal-container" style="max-width: 700px;">
+  <div class="modal-container" style="max-width: 400px;">
     <span class="close-modal" id="closePrinterModal">×</span>
-    <div class="modal-title">🖨️ Printer Manager</div>
-
-    <!-- Status box -->
-    <div id="printerStatusModal" style="
-      background: #f8fafc; border-radius: 16px; padding: 16px 20px;
-      margin-bottom: 20px; border-left: 4px solid #64748b;
-      font-size: 1rem; display: flex; align-items: center; gap: 12px;">
-      <span style="font-size: 1.8rem;">⚪</span>
-      <div style="flex: 1;">
-        <div style="font-weight: 600; color: #0f172a;">Not Connected</div>
-        <div style="font-size: 0.85rem; color: #64748b;">No printer bridge active</div>
-      </div>
-    </div>
-
-    <!-- ESP32 IP config -->
-    <div style="
-      background: #f1f5f9; border-radius: 12px; padding: 12px 16px;
-      margin-bottom: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-      <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">🌐 ESP32 IP:</span>
-      <input type="text" id="esp32PrinterIpInput" 
-             value="192.168.0.110"
-             placeholder="192.168.0.110"
-             style="flex: 1; min-width: 140px; padding: 8px 14px; border-radius: 10px; 
-                    border: 1px solid #cbd5e1; font-family: monospace; font-size: 0.9rem;">
-      <button id="savePrinterIpBtn" 
-              style="background: #3b82f6; color: white; border: none; border-radius: 20px; 
-                     padding: 8px 16px; font-size: 0.85rem; font-weight: 500; cursor: pointer;">
-        💾 Save
-      </button>
-    </div>
-
-    <!-- Paper size -->
-    <div class="filter-group" style="margin-bottom: 20px;">
-      <label>📄 Paper Size</label>
-      <select id="paperSizeSelectModal">
-        <option value="58">58mm (Small receipts)</option>
-        <option value="80">80mm (Wide receipts)</option>
-      </select>
-    </div>
-
-    <!-- Action buttons -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px;">
-      <button id="autoConnectPrinterBtn" style="
-        background: linear-gradient(135deg, #059669 0%, #047857 100%);
-        color: white; border: none; border-radius: 16px;
-        padding: 14px 12px; font-size: 0.95rem; font-weight: 600;
-        cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
-        box-shadow: 0 4px 12px rgba(5,150,105,0.25);">
-        <span style="font-size: 1.6rem;">🔄</span> Auto Connect
-      </button>
-      <button id="scanPrinterBtn" style="
-        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-        color: white; border: none; border-radius: 16px;
-        padding: 14px 12px; font-size: 0.95rem; font-weight: 600;
-        cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
-        box-shadow: 0 4px 12px rgba(59,130,246,0.25);">
-        <span style="font-size: 1.6rem;">📡</span> Scan Printers
-      </button>
-      <button id="disconnectPrinterBtn" style="
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-        color: white; border: none; border-radius: 16px;
-        padding: 14px 12px; font-size: 0.95rem; font-weight: 600;
-        cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
-        box-shadow: 0 4px 12px rgba(245,158,11,0.25);">
-        <span style="font-size: 1.6rem;">🔌</span> Disconnect
-      </button>
-      <button id="forgetPrinterBtn" style="
-        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        color: white; border: none; border-radius: 16px;
-        padding: 14px 12px; font-size: 0.95rem; font-weight: 600;
-        cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
-        box-shadow: 0 4px 12px rgba(239,68,68,0.25);">
-        <span style="font-size: 1.6rem;">🗑️</span> Forget Saved
-      </button>
-    </div>
-
-    <!-- Scan results -->
-    <div id="printerScanResults" style="
-      display: none; max-height: 300px; overflow-y: auto;
-      background: #f8fafc; border-radius: 16px; padding: 12px;
-      border: 1px solid #e2e8f0; margin-bottom: 16px;">
-    </div>
-
-    <!-- Manual pair -->
-    <div id="manualPairSection" style="
-      display: none; background: #fef3c7; border-radius: 16px;
-      padding: 16px 20px; border-left: 4px solid #f59e0b; margin-bottom: 16px;">
-      <div style="font-weight: 600; color: #78350f; margin-bottom: 8px;">📝 Manual Pair</div>
-      <div id="manualPairDeviceName" style="font-size: 0.9rem; color: #64748b; margin-bottom: 12px;">No device selected</div>
-      <label style="display: block; font-weight: 500; font-size: 0.85rem; margin-bottom: 6px; color: #78350f;">PIN Code (usually 0000)</label>
-      <input type="text" id="manualPairPin" value="0000" maxlength="8"
-             style="width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #fbbf24;
-                    text-align: center; font-size: 1.3rem; font-family: monospace;
-                    letter-spacing: 8px; margin-bottom: 12px;">
-      <div style="display: flex; gap: 8px;">
-        <button id="confirmManualPairBtn" style="
-          flex: 1; background: #059669; color: white; border: none;
-          border-radius: 40px; padding: 10px; font-weight: 600; cursor: pointer;">
-          🔗 Pair & Connect
-        </button>
-        <button id="cancelManualPairBtn" style="
-          flex: 1; background: #e2e8f0; color: #475569; border: none;
-          border-radius: 40px; padding: 10px; font-weight: 500; cursor: pointer;">
-          Cancel
-        </button>
-      </div>
-    </div>
-
-    <div class="modal-buttons">
-      <button id="closePrinterModalBtn" class="modal-btn modal-btn-secondary">Close</button>
-    </div>
+    <div class="modal-title">🖨️ Printer Settings</div>
+    <div class="filter-group" style="margin-bottom: 20px;"><label>Paper Size</label><select id="paperSizeSelectModal"><option value="58">58mm</option><option value="80">80mm</option></select></div>
+    <div class="modal-buttons"><button id="connectPrinterModalBtn" class="modal-btn modal-btn-primary">Connect Printer</button><button id="closePrinterModalBtn" class="modal-btn modal-btn-secondary">Close</button></div>
+    <div id="printerStatusModal" style="margin-top: 12px; font-size: 0.9rem; text-align: center;">⚪ Not connected</div>
   </div>
 </div>
 
@@ -2953,25 +2719,29 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
 </div>
 
 <!-- Non‑admin date range selector -->
-<!-- Non‑admin date range selector (Dashboard-style) -->
 <div id="nonAdminDateRange" style="margin: 15px 0;">
-  <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px; background: #f8fafc; border-radius: 20px; border: 1px solid #e2e8f0;">
-    <button id="nonAdminPrevBtn" class="nonadmin-date-arrow-btn" title="Previous">←</button>
-    <button id="nonAdminDateTriggerBtn" class="nonadmin-date-trigger-btn">
-      📅 <span id="nonAdminDateLabel">Today</span>
-    </button>
-    <button id="nonAdminNextBtn" class="nonadmin-date-arrow-btn" title="Next">→</button>
-  </div>
-  <div id="nonAdminCustomDateRange" style="display: none; gap: 8px; margin-top: 12px; justify-content: center; align-items: flex-end; flex-wrap: wrap;">
+  <div class="report-filters" style="justify-content: flex-end;">
     <div class="filter-group">
-      <label>From</label>
-      <input type="date" id="nonAdminFromDate">
+      <label>📅 Date Range</label>
+      <select id="nonAdminDateRangeSelect">
+        <option value="today">Today</option>
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+        <option value="year">This Year</option>
+        <option value="custom">Custom</option>
+      </select>
     </div>
-    <div class="filter-group">
-      <label>To</label>
-      <input type="date" id="nonAdminToDate">
+    <div id="nonAdminCustomDateRange" style="display: none; gap: 8px; align-items: flex-end;">
+      <div class="filter-group">
+        <label>From</label>
+        <input type="date" id="nonAdminFromDate">
+      </div>
+      <div class="filter-group">
+        <label>To</label>
+        <input type="date" id="nonAdminToDate">
+      </div>
+      <button id="applyNonAdminDateBtn" class="cart-header-btn">Apply</button>
     </div>
-    <button id="applyNonAdminDateBtn" class="cart-header-btn">Apply</button>
   </div>
 </div>
     <div id="storeBreakdownContainer" style="margin: 20px 0; display: none;">
@@ -3373,32 +3143,11 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
     <div id="promoVoucherError" style="color:#ef4444; margin-top:12px; display:none;"></div>
   </div>
 </div>
-<!-- Non-Admin Preset Picker Modal -->
-<div id="nonAdminPresetPickerModal" class="modal-overlay">
-  <div class="modal-bottom" style="max-width: 520px; border-radius: 32px 32px 0 0; padding: 24px 20px 32px;">
-    <span class="close-modal" id="closeNonAdminPresetPicker" style="position: absolute; top: 16px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; color: #64748b; line-height: 1; z-index: 10;">×</span>
-    <div style="font-weight: 700; font-size: 1.3rem; margin-bottom: 20px; text-align: center;">📅 Select Range</div>
-
-    <div class="na-preset-list">
-      <div class="na-preset-option" data-napreset="today">Today</div>
-      <div class="na-preset-option" data-napreset="week">This Week</div>
-      <div class="na-preset-option" data-napreset="month">This Month</div>
-      <div class="na-preset-option" data-napreset="lastmonth">Last Month</div>
-      <div class="na-preset-option" data-napreset="year">This Year</div>
-      <div class="na-preset-option" data-napreset="lastyear">Last Year</div>
-      <div class="na-divider"></div>
-      <div class="na-preset-option" data-napreset="custom">📆 Custom</div>
-    </div>
-
-    <button class="na-close-btn" id="cancelNonAdminPresetPicker">Close</button>
-  </div>
-</div>
 <script>
 // ==================== SUPABASE CONFIG ====================
 const SUPABASE_URL = "https://zhtfjvqmxbzeuukcinky.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__pnqMq2EqdelKoPdT4ELqw_Ds2u8HkI";
-// ==================== ESP32 WIFI PRINTER CONFIG ====================
-const ESP32_PRINTER_URL = localStorage.getItem('esp32_printer_ip') || "http://192.168.0.110";
+
 // ✅ Correct Supabase client creation
 var supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -3445,13 +3194,6 @@ let notificationsEnabled = false;
 let alertedOutOfStockProducts = new Set();
 let alertedLowStockProducts = new Set();
 let preloadedReportCache = null;
-// ✅ Non-admin report date navigation state
-// ✅ Non-admin report date navigation state
-let nonAdminPresetType = 'day';
-let nonAdminDayDate = null;
-let nonAdminFrom = '';
-let nonAdminTo = '';
-let nonAdminLastPreset = 'today';  // ← remembers exact preset (today/week/month/lastmonth/year/lastyear/custom)
 // ✅ ADD THESE LINES - For back-date settlement tracking
 let pendingSettlementDate = null;
 let pendingSettlementStore = null;
@@ -4665,7 +4407,9 @@ function renderProductGrid() {
     return;
   }
   
- 
+  // ============================================================
+  // NORMAL SALES MODE - Clean display with special offer badges
+  // ============================================================
     // ============================================================
   // NORMAL SALES MODE - Clean display with special offer badges
   // ============================================================
@@ -4831,235 +4575,7 @@ function debouncePriceSave(productId, input) {
     delete priceDebounceMap[productId];
   }, 500);
 }
-// ==================== WIFI PRINTER UI HANDLERS ====================
 
-function setPrinterModalStatus(icon, title, subtitle, color = '#64748b') {
-  const box = document.getElementById('printerStatusModal');
-  if (!box) return;
-  box.style.borderLeftColor = color;
-  box.innerHTML = `
-    <span style="font-size: 1.8rem;">${icon}</span>
-    <div style="flex: 1;">
-      <div style="font-weight: 600; color: #0f172a;">${title}</div>
-      <div style="font-size: 0.85rem; color: #64748b;">${subtitle}</div>
-    </div>
-  `;
-}
-
-function refreshPrinterModalStatus() {
-  if (isPrinterConnected && wifiPrinterConnected) {
-    const label = wifiPrinterName || 'Unknown Printer';
-    const macLine = wifiPrinterMac ? `MAC: ${wifiPrinterMac}` : '';
-    setPrinterModalStatus('✅', label, macLine, '#059669');
-  } else {
-    setPrinterModalStatus('⚪', 'Not Connected', 'No printer bridge active', '#64748b');
-  }
-}
-
-function openPrinterModal() {
-  const modal = document.getElementById('printerModal');
-  if (!modal) return;
-  const ipInput = document.getElementById('esp32PrinterIpInput');
-  if (ipInput) {
-    ipInput.value = ESP32_PRINTER_URL.replace('http://', '').replace('https://', '');
-  }
-  refreshPrinterModalStatus();
-  const scanResults = document.getElementById('printerScanResults');
-  if (scanResults) scanResults.style.display = 'none';
-  const pairSection = document.getElementById('manualPairSection');
-  if (pairSection) pairSection.style.display = 'none';
-  modal.style.display = 'flex';
-}
-
-async function savePrinterIp() {
-  const input = document.getElementById('esp32PrinterIpInput');
-  if (!input) return;
-  let ip = input.value.trim();
-  if (!ip) { await showAlertModal('Error', 'Please enter a valid IP address'); return; }
-  if (!ip.startsWith('http')) ip = 'http://' + ip;
-  localStorage.setItem('esp32_printer_ip', ip);
-  await showAlertModal('✅ Saved', `ESP32 IP saved as ${ip}. Refreshing...`);
-  setTimeout(() => location.reload(), 800);
-}
-
-async function handleAutoConnect() {
-  setPrinterModalStatus('🔄', 'Connecting...', 'Auto-detecting printer', '#3b82f6');
-  try {
-    await connectPrinter();
-    refreshPrinterModalStatus();
-
-    // ✅ NEW: Force icon update multiple times to catch late state changes
-    updatePrinterStatusUI();
-    setTimeout(() => updatePrinterStatusUI(), 200);
-    setTimeout(() => updatePrinterStatusUI(), 1000);
-
-    await showAlertModal('✅ Connected',
-      isPrinterConnected ? `Printer: ${wifiPrinterMac || 'Ready'}` : 'Connection failed');
-  } catch (err) {
-    setPrinterModalStatus('❌', 'Connection Failed', err.message, '#ef4444');
-    await showAlertModal('❌ Connection Failed',
-      `Could not connect to printer.\n\n${err.message}\n\nMake sure ESP32 is powered and on the same WiFi.`);
-  }
-}
-
-async function handleScanPrinters() {
-  const results = document.getElementById('printerScanResults');
-  if (!results) return;
-  results.style.display = 'block';
-  results.innerHTML = `
-    <div style="text-align: center; padding: 20px; color: #64748b;">
-      <div style="font-size: 2rem; margin-bottom: 8px;">📡</div>
-      <div>Scanning for Bluetooth printers...</div>
-      <div style="font-size: 0.85rem; margin-top: 4px;">This may take 15-20 seconds</div>
-    </div>`;
-
-  try {
-    const res = await fetch(`${ESP32_PRINTER_URL}/bt/scan`, { 
-      cache: 'no-store', targetAddressSpace: 'private'
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.error || 'Scan failed');
-    const devices = data.devices || [];
-    if (devices.length === 0) {
-      results.innerHTML = `<div style="text-align: center; padding: 20px; color: #64748b;">
-        <div style="font-size: 2rem;">📭</div><div>No devices found</div></div>`;
-      return;
-    }
-    let html = `<div style="font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 8px; padding: 0 8px;">
-      📱 Found ${devices.length} device${devices.length > 1 ? 's' : ''}</div>`;
-    devices.forEach(dev => {
-      const isPrinter = dev.is_printer || false;
-      const bg = isPrinter ? '#f0fdf4' : '#f8fafc';
-      const border = isPrinter ? '#10b981' : '#e2e8f0';
-      const badge = isPrinter 
-        ? '<span style="background: #10b981; color: white; font-size: 0.65rem; padding: 2px 8px; border-radius: 8px; font-weight: 700;">PRINTER</span>'
-        : '<span style="background: #94a3b8; color: white; font-size: 0.65rem; padding: 2px 8px; border-radius: 8px; font-weight: 600;">UNKNOWN</span>';
-      const name = dev.name || '(no name)';
-      const mac = dev.real_mac || dev.mac || 'N/A';
-      const rssi = dev.rssi || 'N/A';
-      html += `
-        <div style="display: flex; justify-content: space-between; align-items: center;
-          background: ${bg}; border: 2px solid ${border}; border-radius: 12px;
-          padding: 12px 16px; margin-bottom: 8px; gap: 12px; flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 140px;">
-            <div style="font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 6px;">
-              ${escapeHtml(name)} ${badge}</div>
-            <div style="font-family: monospace; font-size: 0.8rem; color: #3b82f6; margin-top: 2px;">
-              ${escapeHtml(mac)}</div>
-            <div style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">📶 ${rssi} dBm</div>
-          </div>
-          <button onclick="selectPrinterForPair('${escapeHtml(mac)}', '${escapeHtml(name).replace(/'/g, "\\'")}')"
-                  style="background: #3b82f6; color: white; border: none; border-radius: 40px;
-                         padding: 8px 16px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap;">
-            📝 Pair</button>
-        </div>`;
-    });
-    results.innerHTML = html;
-  } catch (err) {
-    results.innerHTML = `<div style="text-align: center; padding: 20px; color: #dc2626;">
-      <div style="font-size: 2rem;">❌</div><div>Scan failed</div>
-      <div style="font-size: 0.85rem;">${escapeHtml(err.message)}</div></div>`;
-  }
-}
-
-function selectPrinterForPair(mac, name) {
-  const section = document.getElementById('manualPairSection');
-  const nameEl = document.getElementById('manualPairDeviceName');
-  const pinEl = document.getElementById('manualPairPin');
-  if (section && nameEl && pinEl) {
-    section.style.display = 'block';
-    nameEl.innerHTML = `Selected: <strong>${escapeHtml(name)}</strong><br><code style="color:#3b82f6;">${escapeHtml(mac)}</code>`;
-    pinEl.value = '0000';
-    section.dataset.mac = mac;
-    section.dataset.name = name;
-    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
-
-async function confirmManualPair() {
-  const section = document.getElementById('manualPairSection');
-  if (!section || !section.dataset.mac) {
-    await showAlertModal('Error', 'No printer selected'); return;
-  }
-  const mac = section.dataset.mac;
-  const name = section.dataset.name;
-  const pin = document.getElementById('manualPairPin').value.trim() || '0000';
-  setPrinterModalStatus('🔄', 'Pairing...', `${name} with PIN ${pin}`, '#f59e0b');
-
-  try {
-    await fetch(`${ESP32_PRINTER_URL}/bt/save`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mac, name }),
-      targetAddressSpace: 'private'
-    });
-    const res = await fetch(`${ESP32_PRINTER_URL}/bt/connect`, { method: 'POST', targetAddressSpace: 'private' });
-    const data = await res.json();
-    if (data.ok) {
-      wifiPrinterConnected = true;
-      isPrinterConnected = true;
-      wifiPrinterMac = data.mac || mac;
-      wifiPrinterName = data.name || name;
-      window.printerAPI = {
-        isConnected: true, printReceipt: printReceipt, openDrawer: openCashDrawer,
-        printPrizeVoucher: printPrizeVoucher, printPromoVoucher: printPromoVoucher,
-        printSettlementReport: printSettlementReport, isWifi: true, mac: wifiPrinterMac
-      };
-      refreshPrinterModalStatus();
-      section.style.display = 'none';
-      section.dataset.mac = '';
-      await showAlertModal('✅ Paired & Connected', 
-        `Successfully paired with ${name}\n\nMAC: ${wifiPrinterMac}`);
-    } else {
-      throw new Error(data.error || 'Pair failed');
-    }
-  } catch (err) {
-    setPrinterModalStatus('❌', 'Pair Failed', err.message, '#ef4444');
-    await showAlertModal('❌ Pair Failed', `${err.message}\n\nCheck the PIN and try again.`);
-  }
-}
-
-async function handleDisconnect() {
-  setPrinterModalStatus('🔄', 'Disconnecting...', 'Please wait', '#f59e0b');
-  await disconnectPrinter();
-  refreshPrinterModalStatus();
-  await showAlertModal('Disconnected', 'Printer has been disconnected.');
-}
-
-async function handleForget() {
-  const confirmed = await showConfirmModal(
-    '🗑️ Forget Saved Printer',
-    `<div style="text-align:left;">
-      <p>This will clear the saved printer MAC from ESP32.</p>
-      <p style="margin-top:12px; color:#64748b; font-size:0.9rem;">You will need to scan and pair again next time.</p>
-    </div>`
-  );
-  if (!confirmed) return;
-  setPrinterModalStatus('🔄', 'Forgetting...', 'Clearing saved MAC', '#ef4444');
-  try {
-    try { await fetch(`${ESP32_PRINTER_URL}/bt/disconnect`, { method: 'POST', targetAddressSpace: 'private' }); } catch(e) {}
-    await fetch(`${ESP32_PRINTER_URL}/bt/save`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mac: '00:00:00:00:00:00', name: 'NONE' }),
-      targetAddressSpace: 'private'
-    });
-    wifiPrinterConnected = false;
-    isPrinterConnected = false;
-    wifiPrinterMac = '';
-    window.printerAPI = {
-      isConnected: false, printReceipt: printReceipt, openDrawer: openCashDrawer,
-      printPrizeVoucher: printPrizeVoucher, printPromoVoucher: printPromoVoucher,
-      printSettlementReport: printSettlementReport
-    };
-    stopPrinterHealthCheck();
-    refreshPrinterModalStatus();
-    await showAlertModal('✅ Forgotten', 'Saved printer has been cleared.');
-  } catch (err) {
-    setPrinterModalStatus('❌', 'Forget Failed', err.message, '#ef4444');
-    await showAlertModal('Error', `Failed to forget printer: ${err.message}`);
-  }
-}
 async function updateProductPriceAuto(productId, input) {
   const newPrice = parseFloat(input.value);
   
@@ -7686,351 +7202,98 @@ async function getNextTransactionNumber(store) {
 
 // ==================== PRINTER FUNCTIONS ====================
 
-// ==================== WIFI PRINTER STATE ====================
-let wifiPrinterConnected = false;
-let wifiPrinterMac = "";
-let wifiPrinterName = "";
-let printerHealthCheckInterval = null;
+let gattServer = null;
+let printerCharacteristic = null;
 let isPrinterConnected = false;
 
-// Sentinel so existing code that checks `printerCharacteristic` still works
-let printerCharacteristic = { wifi: true };
-// ============================================================
-// CONNECT PRINTER — talks to ESP32 over WiFi
-// ============================================================
 async function connectPrinter() {
-  console.log('=== connectPrinter CONTEXT ===');
-  console.log('page href:', window.location.href);
-  console.log('page protocol:', window.location.protocol);
-  console.log('ESP32_PRINTER_URL:', ESP32_PRINTER_URL);
-  console.log('navigator.onLine:', navigator.onLine);
-  console.log('=== END CONTEXT ===');
-
-  const statusEl = document.getElementById('printerStatusModal');
-  const connectBtn = document.getElementById('connectPrinterModalBtn');
-
-  if (connectBtn) connectBtn.disabled = true;
-  if (statusEl) {
-    statusEl.innerText = '🔍 Checking ESP32 printer bridge...';
-    statusEl.style.color = '#3b82f6';
-  }
-
-  try {
-    // STEP 1: Fetch status
-    const statusRes = await fetch(`${ESP32_PRINTER_URL}/status`, {
-      cache: 'no-store',
-      targetAddressSpace: 'private'
-    });
-    if (!statusRes.ok) throw new Error(`ESP32 returned HTTP ${statusRes.status}`);
-    const status = await statusRes.json();
-    console.log('Status body:', status);
-
-    // STEP 2: Already connected?
-    if (status.bt_connected === true) {
-      wifiPrinterConnected = true;
-      isPrinterConnected = true;
-      wifiPrinterMac = status.mac || "";
-      wifiPrinterName = status.name || "";
-
-      window.printerAPI = {
-        isConnected: true,
-        printReceipt: printReceipt,
-        openDrawer: openCashDrawer,
-        printPrizeVoucher: printPrizeVoucher,
-        printPromoVoucher: printPromoVoucher,
-        printSettlementReport: printSettlementReport,
-        isWifi: true,
-        mac: wifiPrinterMac
-      };
-
-      updatePrinterStatusUI();
-setTimeout(() => updatePrinterStatusUI(), 150);
-setTimeout(() => updatePrinterStatusUI(), 800);
-startPrinterHealthCheck();
-
-      if (statusEl) {
-        statusEl.innerText = `✅ Ready (${wifiPrinterName || wifiPrinterMac || 'Printer'})`;
-        statusEl.style.color = '#2c7a4b';
+  return new Promise(async (resolve, reject) => {
+    try {
+      document.getElementById('connectPrinterModalBtn').disabled = true;
+      document.getElementById('printerStatusModal').innerText = '🔍 Scanning...';
+      const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb'] });
+      gattServer = await device.gatt.connect();
+      const services = await gattServer.getPrimaryServices();
+      let foundChar = null;
+      for (const service of services) {
+        const chars = await service.getCharacteristics();
+        for (const char of chars) {
+          if (char.properties.write || char.properties.writeWithoutResponse) {
+            foundChar = char;
+            break;
+          }
+        }
+        if (foundChar) break;
       }
-      const modal = document.getElementById('printerModal');
-      if (modal) modal.style.display = 'none';
-      if (connectBtn) connectBtn.disabled = false;
-      return true;
+      if (!foundChar) throw new Error('No writable characteristic');
+      printerCharacteristic = foundChar;
+      isPrinterConnected = true;
+      window.printerAPI = { isConnected: true, printReceipt: printReceipt, openDrawer: openCashDrawer, printPrizeVoucher: printPrizeVoucher };
+      updatePrinterStatusUI();
+      document.getElementById('printerModal').style.display = 'none';
+      resolve(true);
+    } catch (err) {
+      document.getElementById('printerStatusModal').innerText = `❌ ${err.message}`;
+      console.error(err);
+      reject(err);
+    } finally {
+      document.getElementById('connectPrinterModalBtn').disabled = false;
     }
-
-    // STEP 3: Ask ESP32 to connect to BT printer
-    if (statusEl) {
-      statusEl.innerText = '🔗 ESP32 connecting to printer...';
-      statusEl.style.color = '#f59e0b';
-    }
-
-    const connRes = await fetch(`${ESP32_PRINTER_URL}/bt/connect`, {
-      method: 'POST',
-      targetAddressSpace: 'private'
-    });
-    if (!connRes.ok) throw new Error(`/bt/connect returned HTTP ${connRes.status}`);
-    const connData = await connRes.json();
-    console.log('/bt/connect body:', connData);
-
-    if (!connData.ok) throw new Error(connData.error || 'ESP32 could not connect to BT printer');
-
-    wifiPrinterConnected = true;
-    isPrinterConnected = true;
-    wifiPrinterMac = connData.mac || "";
-    wifiPrinterName = connData.name || "";
-
-    window.printerAPI = {
-      isConnected: true,
-      printReceipt: printReceipt,
-      openDrawer: openCashDrawer,
-      printPrizeVoucher: printPrizeVoucher,
-      printPromoVoucher: printPromoVoucher,
-      printSettlementReport: printSettlementReport,
-      isWifi: true,
-      mac: wifiPrinterMac
-    };
-
-    updatePrinterStatusUI();
-    startPrinterHealthCheck();
-
-    if (statusEl) {
-      statusEl.innerText = `✅ Connected (${wifiPrinterName || wifiPrinterMac || 'Printer'})`;
-      statusEl.style.color = '#2c7a4b';
-    }
-    const modal = document.getElementById('printerModal');
-    if (modal) modal.style.display = 'none';
-    if (connectBtn) connectBtn.disabled = false;
-    return true;
-
-  } catch (err) {
-    console.error('connectPrinter error:', err);
-    if (statusEl) {
-      statusEl.innerText = `❌ ${err.message}`;
-      statusEl.style.color = '#ef4444';
-    }
-    if (connectBtn) connectBtn.disabled = false;
-    throw err;
-  }
+  });
 }
 
-async function disconnectPrinter() {
-  stopPrinterHealthCheck();
-  try {
-    if (wifiPrinterConnected) {
-      await fetch(`${ESP32_PRINTER_URL}/bt/disconnect`, {
-        method: 'POST',
-        cache: 'no-store',
-        targetAddressSpace: 'private'
-      }).catch(() => {});
-    }
-  } catch (e) {}
-
-  wifiPrinterConnected = false;
+function disconnectPrinter() {
+  if (gattServer) { gattServer.disconnect(); gattServer = null; printerCharacteristic = null; }
   isPrinterConnected = false;
-  wifiPrinterMac = "";
-  wifiPrinterName = "";
-  window.printerAPI = {
-    isConnected: false,
-    printReceipt: printReceipt,
-    openDrawer: openCashDrawer,
-    printPrizeVoucher: printPrizeVoucher,
-    printPromoVoucher: printPromoVoucher,
-    printSettlementReport: printSettlementReport
-  };
+  window.printerAPI = { isConnected: false, printReceipt: printReceipt, openDrawer: openCashDrawer, printPrizeVoucher: printPrizeVoucher };
   updatePrinterStatusUI();
 }
 
 function updatePrinterStatusUI() {
-  const statusEl = document.getElementById('printerStatusModal');
-  if (!statusEl) return;
-  if (isPrinterConnected && wifiPrinterConnected) {
-    const label = wifiPrinterName || wifiPrinterMac || 'Printer';
-    statusEl.innerText = `✅ Connected: ${label}`;
-    statusEl.style.color = '#2c7a4b';
+  if (isPrinterConnected) {
+    document.getElementById('printerStatusModal').innerText = '✅ Printer connected';
+    document.getElementById('printerStatusModal').style.color = '#2c7a4b';
   } else {
-    statusEl.innerText = '⚪ Not connected';
-    statusEl.style.color = '#64748b';
+    document.getElementById('printerStatusModal').innerText = '⚪ Not connected';
+    document.getElementById('printerStatusModal').style.color = '#64748b';
   }
-  const printerBtn = document.getElementById('printerIconBtn');
-  if (printerBtn) {
-    printerBtn.style.background = isPrinterConnected ? '#2c7a4b' : '#1e293b';
-    printerBtn.title = isPrinterConnected ? 'Printer connected' : 'Printer not connected';
-  }
-  const connectBtn = document.getElementById('connectPrinterModalBtn');
-  if (connectBtn) {
-    connectBtn.innerText = isPrinterConnected ? 'Disconnect' : 'Connect Printer';
-  }
-}
-
-// ============================================================
-// HEALTH CHECK — polls ESP32 every 15s
-// ============================================================
-function startPrinterHealthCheck() {
-  stopPrinterHealthCheck();
-  printerHealthCheckInterval = setInterval(async () => {
-    if (!wifiPrinterConnected) return;
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000);
-      const res = await fetch(`${ESP32_PRINTER_URL}/status`, {
-        signal: controller.signal,
-        cache: 'no-store',
-        targetAddressSpace: 'private'
-      });
-      clearTimeout(timeoutId);
-      const status = await res.json();
-      if (!status.bt_connected) {
-        console.warn('⚠️ Printer disconnected from ESP32');
-        wifiPrinterConnected = false;
-        isPrinterConnected = false;
-        if (window.printerAPI) window.printerAPI.isConnected = false;
-        updatePrinterStatusUI();
-      }
-      window._printerFailCount = 0;
-    } catch (err) {
-      window._printerFailCount = (window._printerFailCount || 0) + 1;
-      if (window._printerFailCount >= 3) {
-        wifiPrinterConnected = false;
-        isPrinterConnected = false;
-        if (window.printerAPI) window.printerAPI.isConnected = false;
-        updatePrinterStatusUI();
-        window._printerFailCount = 0;
-      }
-    }
-  }, 15000);
-}
-
-function stopPrinterHealthCheck() {
-  if (printerHealthCheckInterval) {
-    clearInterval(printerHealthCheckInterval);
-    printerHealthCheckInterval = null;
-  }
-  window._printerFailCount = 0;
 }
 
 async function sendChunkedData(data, chunkSize = 500) {
-  let raw = '';
-  if (typeof data === 'string') {
-    raw = data;
-  } else if (data instanceof Uint8Array) {
-    for (let i = 0; i < data.length; i++) raw += String.fromCharCode(data[i]);
-  } else {
-    raw = String(data);
-  }
-
-  const formBody = 'data=' + encodeURIComponent(raw);
-
-  const doPrint = () => fetch(`${ESP32_PRINTER_URL}/print`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: formBody,
-    targetAddressSpace: 'private'
-  });
-
-  try {
-    let res = await doPrint();
-
-    // Auto-reconnect if ESP32 says not connected (503)
-    if (res.status === 503) {
-      console.log('⚠️ ESP32 not connected — auto-reconnecting...');
-      try {
-        const reconnectRes = await fetch(`${ESP32_PRINTER_URL}/bt/connect`, {
-          method: 'POST',
-          targetAddressSpace: 'private'
-        });
-        const reconnectData = await reconnectRes.json();
-        if (reconnectData.ok) res = await doPrint();
-      } catch (e) { console.error('Reconnect failed:', e); }
+  if (!printerCharacteristic) return false;
+  let offset = 0;
+  while (offset < data.length) {
+    const chunk = data.slice(offset, offset + chunkSize);
+    try {
+      await printerCharacteristic.writeValueWithResponse(chunk);
+      await new Promise(resolve => setTimeout(resolve, 50));
+    } catch (err) {
+      console.error('Chunk write failed:', err);
+      throw err;
     }
-
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const result = await res.json();
-    if (!result.ok) throw new Error(result.error || 'Print failed');
-
-    wifiPrinterConnected = true;
-    isPrinterConnected = true;
-    if (window.printerAPI) window.printerAPI.isConnected = true;
-    console.log(`✅ Printed ${result.bytes} bytes via ESP32`);
-	updatePrinterStatusUI();
-    return true;
-  } catch (err) {
-    console.error('❌ Print error:', err);
-    throw err;
+    offset += chunkSize;
   }
+  return true;
 }
-async function tryAutoConnectPrinter() {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000);
-    const res = await fetch(`${ESP32_PRINTER_URL}/status`, {
-      signal: controller.signal,
-      cache: 'no-store',
-      targetAddressSpace: 'private'
-    });
-    clearTimeout(timeoutId);
-    const status = await res.json();
 
-    if (status.bt_connected === true) {
-      wifiPrinterConnected = true;
-      isPrinterConnected = true;
-      wifiPrinterMac = status.mac || "";
-      wifiPrinterName = status.name || "";
-      window.printerAPI = {
-        isConnected: true, printReceipt: printReceipt, openDrawer: openCashDrawer,
-        printPrizeVoucher: printPrizeVoucher, printPromoVoucher: printPromoVoucher,
-        printSettlementReport: printSettlementReport, isWifi: true, mac: wifiPrinterMac
-      };
-      updatePrinterStatusUI();
-setTimeout(() => updatePrinterStatusUI(), 150);
-setTimeout(() => updatePrinterStatusUI(), 800);
-startPrinterHealthCheck();
-console.log('✅ WiFi printer auto-connected:', wifiPrinterMac);
-return true;
-    } else {
-      const connRes = await fetch(`${ESP32_PRINTER_URL}/bt/connect`, {
-        method: 'POST', cache: 'no-store', targetAddressSpace: 'private'
-      });
-      const connData = await connRes.json();
-      if (connData.ok) {
-        wifiPrinterConnected = true;
-        isPrinterConnected = true;
-        wifiPrinterMac = connData.mac || "";
-        wifiPrinterName = connData.name || "";
-        window.printerAPI = {
-          isConnected: true, printReceipt: printReceipt, openDrawer: openCashDrawer,
-          printPrizeVoucher: printPrizeVoucher, printPromoVoucher: printPromoVoucher,
-          printSettlementReport: printSettlementReport, isWifi: true, mac: wifiPrinterMac
-        };
-        updatePrinterStatusUI();
-        startPrinterHealthCheck();
-        console.log('✅ WiFi printer auto-connected:', wifiPrinterMac);
-        return true;
-      }
-    }
-  } catch (err) {
-    console.log('ℹ️ WiFi printer not available at startup:', err.message);
-  }
-  return false;
-}
 async function openCashDrawer() {
-  if (!wifiPrinterConnected) {
-    await showAlertModal('Printer not connected', 'Please connect the WiFi printer first.');
+  if (!isPrinterConnected || !printerCharacteristic) {
+    await showAlertModal('Printer not connected', 'Please connect a printer first.');
     return false;
   }
   try {
     const drawerCommand = new Uint8Array([0x1B, 0x70, 0x00, 0x19, 0xFA]);
-    await sendChunkedData(drawerCommand, 64);
-    console.log('✅ Cash drawer opened');
+    await printerCharacteristic.writeValueWithResponse(drawerCommand);
     return true;
   } catch (err) {
-    console.error('❌ Drawer error:', err);
-    await showAlertModal('Drawer Error', 'Failed to open drawer. Check printer connection.');
+    console.error(err);
+    await showAlertModal('Drawer Error', 'Failed to open drawer.');
     return false;
   }
 }
 
 async function printReceipt(transaction, copies = 1) {
-  if (!isPrinterConnected || !wifiPrinterConnected) {
+  if (!isPrinterConnected || !printerCharacteristic) {
     await showAlertModal('Printer required', 'Connect Bluetooth printer first.');
     return false;
   }
@@ -8197,7 +7460,7 @@ async function printReceipt(transaction, copies = 1) {
 }
 
 async function printPrizeVoucher(prizeLabel, receiptNumber, spinDate = new Date()) {
- if (!isPrinterConnected || !wifiPrinterConnected) {
+  if (!isPrinterConnected || !printerCharacteristic) {
     await showAlertModal('Printer not connected', 'Please connect a printer first.');
     return false;
   }
@@ -10132,7 +9395,7 @@ async function openSettlementModal() {
 }
 
 async function printSettlementReport(store, date, totals) {
- if (!isPrinterConnected || !wifiPrinterConnected) {
+  if (!isPrinterConnected || !printerCharacteristic) {
     await showAlertModal('Printer not connected', 'Settlement recorded but could not print report. Please connect printer.');
     return false;
   }
@@ -14587,92 +13850,55 @@ async function openReportsModal() {
       }
     }
 
-      // ✅ Wire up the new dashboard-style date navigation
-    const prevBtn = document.getElementById('nonAdminPrevBtn');
-    const nextBtn = document.getElementById('nonAdminNextBtn');
-    const triggerBtn = document.getElementById('nonAdminDateTriggerBtn');
+    const rangeSelect = document.getElementById('nonAdminDateRangeSelect');
     const customDiv = document.getElementById('nonAdminCustomDateRange');
     const fromDate = document.getElementById('nonAdminFromDate');
     const toDate = document.getElementById('nonAdminToDate');
     const applyBtn = document.getElementById('applyNonAdminDateBtn');
 
-    // Remove any old listeners by cloning (defensive)
-    ['nonAdminPrevBtn','nonAdminNextBtn','nonAdminDateTriggerBtn','applyNonAdminDateBtn'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        const clone = el.cloneNode(true);
-        el.parentNode.replaceChild(clone, el);
+    async function refreshNonAdmin() {
+      const range = rangeSelect.value;
+      const now = new Date();
+      let from, to;
+      if (range === 'today') {
+        const todayUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        from = to = getUTCDateString(todayUTC);
+      } else if (range === 'week') {
+        const todayUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        const day = todayUTC.getUTCDay();
+        const diff = day === 0 ? 6 : day - 1;
+        const start = new Date(todayUTC);
+        start.setUTCDate(todayUTC.getUTCDate() - diff);
+        from = getUTCDateString(start);
+        const end = new Date(start);
+        end.setUTCDate(start.getUTCDate() + 6);
+        to = getUTCDateString(end);
+      } else if (range === 'month') {
+        const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+        from = getUTCDateString(start);
+        const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0));
+        to = getUTCDateString(end);
+      } else if (range === 'year') {
+        const start = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));
+        from = getUTCDateString(start);
+        const end = new Date(Date.UTC(now.getUTCFullYear(), 11, 31));
+        to = getUTCDateString(end);
+      } else if (range === 'custom') {
+        from = fromDate.value;
+        to = toDate.value;
+        if (!from || !to) return;
       }
+      await updateNonAdminReport(from, to);
+      await updateNonAdminStatsCards(from, to);
+      hidePaymentRowsForNonAdmin();
+    }
+
+    rangeSelect.addEventListener('change', () => {
+      const isCustom = rangeSelect.value === 'custom';
+      customDiv.style.display = isCustom ? 'flex' : 'none';
+      if (!isCustom) refreshNonAdmin();
     });
-
-    const prevBtnFresh = document.getElementById('nonAdminPrevBtn');
-    const nextBtnFresh = document.getElementById('nonAdminNextBtn');
-    const triggerBtnFresh = document.getElementById('nonAdminDateTriggerBtn');
-    const applyBtnFresh = document.getElementById('applyNonAdminDateBtn');
-
-    if (prevBtnFresh) {
-      prevBtnFresh.addEventListener('click', () => shiftNonAdminDateRange('left'));
-    }
-    if (nextBtnFresh) {
-      nextBtnFresh.addEventListener('click', () => shiftNonAdminDateRange('right'));
-    }
-    if (triggerBtnFresh) {
-      triggerBtnFresh.addEventListener('click', () => {
-        // Prefill custom inputs with current range
-        if (fromDate) fromDate.value = nonAdminFrom || getNonAdminTodayYMD();
-        if (toDate) toDate.value = nonAdminTo || getNonAdminTodayYMD();
-        openNonAdminPresetPicker();
-      });
-    }
-    if (applyBtnFresh) {
-      applyBtnFresh.addEventListener('click', async () => {
-        const f = fromDate ? fromDate.value : '';
-        const t = toDate ? toDate.value : '';
-        if (!f || !t) {
-          showAlertModal('Invalid', 'Please select both From and To dates.');
-          return;
-        }
-        if (f > t) {
-          showAlertModal('Invalid', 'Start date must not be after end date.');
-          return;
-        }
-        if (isNonAdminFutureDate(f)) {
-          showAlertModal('Invalid', 'Start date cannot be in the future.');
-          return;
-        }
-        if (customDiv) customDiv.style.display = 'none';
-        closeNonAdminPresetPicker();
-        await applyNonAdminPreset('custom', f, t);
-      });
-    }
-
-    // Preset option handlers
-    document.querySelectorAll('[data-napreset]').forEach(opt => {
-      opt.addEventListener('click', async () => {
-        const preset = opt.getAttribute('data-napreset');
-        if (preset === 'custom') {
-          if (customDiv) customDiv.style.display = 'flex';
-          return;
-        }
-        closeNonAdminPresetPicker();
-        await applyNonAdminPreset(preset);
-      });
-    });
-
-    // Close picker handlers
-    const closePicker1 = document.getElementById('closeNonAdminPresetPicker');
-    const closePicker2 = document.getElementById('cancelNonAdminPresetPicker');
-    if (closePicker1) closePicker1.addEventListener('click', closeNonAdminPresetPicker);
-    if (closePicker2) closePicker2.addEventListener('click', closeNonAdminPresetPicker);
-
-       // Initialize with "Today"
-    const todayInitYMD = getNonAdminTodayYMD();
-    nonAdminPresetType = 'day';
-    nonAdminDayDate = new Date();
-    nonAdminFrom = todayInitYMD;
-    nonAdminTo = todayInitYMD;
-    updateNonAdminDateLabel();
-    updateNonAdminArrowState();
+    if (applyBtn) applyBtn.addEventListener('click', refreshNonAdmin);
 
     const now = new Date();
     const todayUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -14818,279 +14044,7 @@ async function openReportsModal() {
   const finalLoadingMsg = document.getElementById('adminReportLoadingMsg');
   if (finalLoadingMsg) finalLoadingMsg.style.display = 'none';
 }
-// ============================================================
-// ✅ NON-ADMIN REPORT DATE NAVIGATION
-// ============================================================
 
-function getNonAdminTodayYMD() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-
-function formatYMDNonAdmin(date) {
-  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
-}
-
-function parseYMDNonAdmin(ymd) {
-  const [y, m, d] = ymd.split('-').map(Number);
-  return new Date(y, m - 1, d);
-}
-
-function getNonAdminWeekStart(d) {
-  const nd = new Date(d);
-  const day = nd.getDay();
-  nd.setDate(nd.getDate() + (day === 0 ? -6 : 1 - day));
-  return nd;
-}
-
-function isNonAdminFutureDate(ymd) {
-  return ymd > getNonAdminTodayYMD();
-}
-
-function isNonAdminToday(ymd) {
-  return ymd === getNonAdminTodayYMD();
-}
-
-function updateNonAdminDateLabel() {
-  const labelEl = document.getElementById('nonAdminDateLabel');
-  if (!labelEl) return;
-  let label = '';
-  if (nonAdminPresetType === 'custom') {
-    label = `${nonAdminFrom} → ${nonAdminTo}`;
-  } else if (nonAdminPresetType === 'day') {
-    label = isNonAdminToday(nonAdminFrom) ? "Today" : nonAdminFrom;
-  } else if (nonAdminPresetType === 'week') {
-    label = `Week of ${nonAdminFrom}`;
-  } else if (nonAdminPresetType === 'month') {
-    try {
-      label = parseYMDNonAdmin(nonAdminFrom).toLocaleString('default', { month: 'long', year: 'numeric' });
-    } catch(e) { label = nonAdminFrom; }
-  } else if (nonAdminPresetType === 'year') {
-    label = `${parseYMDNonAdmin(nonAdminFrom).getFullYear()}`;
-  }
-  labelEl.innerText = label;
-}
-
-function getAdjacentNonAdminRange(dir) {
-  const delta = dir === 'next' ? 1 : -1;
-  if (nonAdminPresetType === 'day') {
-    const d = nonAdminDayDate ? new Date(nonAdminDayDate) : new Date();
-    const nd = new Date(d);
-    nd.setDate(d.getDate() + delta);
-    return { from: formatYMDNonAdmin(nd), to: formatYMDNonAdmin(nd) };
-  }
-  if (nonAdminPresetType === 'week') {
-    let start = parseYMDNonAdmin(nonAdminFrom);
-    if (isNaN(start)) start = getNonAdminWeekStart(new Date());
-    const ns = new Date(start);
-    ns.setDate(start.getDate() + delta * 7);
-    const ne = new Date(ns);
-    ne.setDate(ns.getDate() + 6);
-    return { from: formatYMDNonAdmin(ns), to: formatYMDNonAdmin(ne) };
-  }
-  if (nonAdminPresetType === 'month') {
-    const start = nonAdminFrom ? parseYMDNonAdmin(nonAdminFrom) : new Date();
-    const ns = new Date(start);
-    ns.setMonth(start.getMonth() + delta);
-    const ne = new Date(ns.getFullYear(), ns.getMonth() + 1, 0);
-    return { from: formatYMDNonAdmin(ns), to: formatYMDNonAdmin(ne) };
-  }
-  if (nonAdminPresetType === 'year') {
-    const start = nonAdminFrom ? parseYMDNonAdmin(nonAdminFrom) : new Date();
-    const ny = start.getFullYear() + delta;
-    return {
-      from: formatYMDNonAdmin(new Date(ny, 0, 1)),
-      to: formatYMDNonAdmin(new Date(ny, 11, 31))
-    };
-  }
-  return null;
-}
-
-function updateNonAdminArrowState() {
-  const prevBtn = document.getElementById('nonAdminPrevBtn');
-  const nextBtn = document.getElementById('nonAdminNextBtn');
-  if (!prevBtn || !nextBtn) return;
-  if (nonAdminPresetType === 'custom') {
-    nextBtn.disabled = true;
-    prevBtn.disabled = false;
-    return;
-  }
-  const nextRange = getAdjacentNonAdminRange('next');
-  prevBtn.disabled = false;
-  nextBtn.disabled = !nextRange || isNonAdminFutureDate(nextRange.from);
-}
-
-async function applyNonAdminPreset(preset, customFrom, customTo) {
-  const t = new Date();
-  const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-
-  if (preset === 'custom' && customFrom && customTo) {
-    nonAdminPresetType = 'custom';
-    nonAdminFrom = customFrom;
-    nonAdminTo = customTo;
-  } else if (preset === 'today') {
-    nonAdminPresetType = 'day';
-    nonAdminDayDate = new Date(today);
-    nonAdminFrom = formatYMDNonAdmin(nonAdminDayDate);
-    nonAdminTo = nonAdminFrom;
-  } else if (preset === 'week') {
-    const start = getNonAdminWeekStart(today);
-    const end = new Date(start);
-    end.setDate(start.getDate() + 6);
-    nonAdminPresetType = 'week';
-    nonAdminFrom = formatYMDNonAdmin(start);
-    nonAdminTo = formatYMDNonAdmin(end);
-  } else if (preset === 'month') {
-    const start = new Date(today.getFullYear(), today.getMonth(), 1);
-    const end = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-    nonAdminPresetType = 'month';
-    nonAdminFrom = formatYMDNonAdmin(start);
-    nonAdminTo = formatYMDNonAdmin(end);
-  } else if (preset === 'lastmonth') {
-    const start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-    const end = new Date(today.getFullYear(), today.getMonth(), 0);
-    nonAdminPresetType = 'month';
-    nonAdminFrom = formatYMDNonAdmin(start);
-    nonAdminTo = formatYMDNonAdmin(end);
-  } else if (preset === 'year') {
-    nonAdminPresetType = 'year';
-    nonAdminFrom = formatYMDNonAdmin(new Date(today.getFullYear(), 0, 1));
-    nonAdminTo = formatYMDNonAdmin(new Date(today.getFullYear(), 11, 31));
-  } else if (preset === 'lastyear') {
-    const ly = today.getFullYear() - 1;
-    nonAdminPresetType = 'year';
-    nonAdminFrom = formatYMDNonAdmin(new Date(ly, 0, 1));
-    nonAdminTo = formatYMDNonAdmin(new Date(ly, 11, 31));
-  }
-
-  updateNonAdminDateLabel();
-  updateNonAdminArrowState();
-nonAdminLastPreset = preset; 
-  // Fetch report using UTC boundaries like the dashboard
-  const utcFrom = new Date(nonAdminFrom + 'T00:00:00Z').toISOString().split('T')[0];
-  const utcTo = new Date(nonAdminTo + 'T00:00:00Z').toISOString().split('T')[0];
-  await updateNonAdminReport(utcFrom, utcTo);
-  await updateNonAdminStatsCards(utcFrom, utcTo);
-  hidePaymentRowsForNonAdmin();
-
-  if (productDetailsVisible) {
-    const productData = await fetchProductSalesReport('all', currentEmployee.id, utcFrom, utcTo);
-    renderProductDetails(productData);
-  }
-}
-
-function shiftNonAdminDateRange(dir) {
-  if (nonAdminPresetType === 'custom') {
-    showAlertModal('Custom Range', 'Custom range cannot be shifted. Pick a preset.');
-    return;
-  }
-
-  const delta = dir === 'left' ? -1 : 1;
-  if (delta === 1) {
-    const next = getAdjacentNonAdminRange('next');
-    if (next && isNonAdminFutureDate(next.from)) {
-      showAlertModal('Notice', "Cannot go beyond today's date.");
-      return;
-    }
-  }
-
-  if (nonAdminPresetType === 'day') {
-    if (!nonAdminDayDate) nonAdminDayDate = new Date();
-    const nd = new Date(nonAdminDayDate);
-    nd.setDate(nonAdminDayDate.getDate() + delta);
-    const newYMD = formatYMDNonAdmin(nd);
-    if (delta === 1 && isNonAdminFutureDate(newYMD)) {
-      showAlertModal('Notice', 'No future data.');
-      return;
-    }
-    nonAdminDayDate = nd;
-    nonAdminFrom = newYMD;
-    nonAdminTo = newYMD;
-  } else if (nonAdminPresetType === 'week') {
-    let start = parseYMDNonAdmin(nonAdminFrom);
-    if (isNaN(start)) start = getNonAdminWeekStart(new Date());
-    const ns = new Date(start);
-    ns.setDate(start.getDate() + delta * 7);
-    const ne = new Date(ns);
-    ne.setDate(ns.getDate() + 6);
-    const nf = formatYMDNonAdmin(ns);
-    if (delta === 1 && isNonAdminFutureDate(nf)) {
-      showAlertModal('Notice', 'Cannot shift week into future.');
-      return;
-    }
-    nonAdminFrom = nf;
-    nonAdminTo = formatYMDNonAdmin(ne);
-  } else if (nonAdminPresetType === 'month') {
-    const start = parseYMDNonAdmin(nonAdminFrom);
-    const ns = new Date(start);
-    ns.setMonth(start.getMonth() + delta);
-    const ne = new Date(ns.getFullYear(), ns.getMonth() + 1, 0);
-    const nf = formatYMDNonAdmin(ns);
-    if (delta === 1 && isNonAdminFutureDate(nf)) {
-      showAlertModal('Notice', 'Cannot shift month into future.');
-      return;
-    }
-    nonAdminFrom = nf;
-    nonAdminTo = formatYMDNonAdmin(ne);
-  } else if (nonAdminPresetType === 'year') {
-    const start = parseYMDNonAdmin(nonAdminFrom);
-    const ny = start.getFullYear() + delta;
-    const nf = formatYMDNonAdmin(new Date(ny, 0, 1));
-    if (delta === 1 && isNonAdminFutureDate(nf)) {
-      showAlertModal('Notice', 'Cannot shift year into future.');
-      return;
-    }
-    nonAdminFrom = nf;
-    nonAdminTo = formatYMDNonAdmin(new Date(ny, 11, 31));
-  }
-
-  updateNonAdminDateLabel();
-  updateNonAdminArrowState();
-
-  const utcFrom = new Date(nonAdminFrom + 'T00:00:00Z').toISOString().split('T')[0];
-  const utcTo = new Date(nonAdminTo + 'T00:00:00Z').toISOString().split('T')[0];
-  updateNonAdminReport(utcFrom, utcTo);
-  updateNonAdminStatsCards(utcFrom, utcTo);
-  hidePaymentRowsForNonAdmin();
-
-  if (productDetailsVisible) {
-    fetchProductSalesReport('all', currentEmployee.id, utcFrom, utcTo).then(renderProductDetails);
-  }
-}
-
-function openNonAdminPresetPicker() {
-  const modal = document.getElementById('nonAdminPresetPickerModal');
-  if (!modal) return;
-  modal.style.display = 'flex';
-  // Trigger slide-up animation
-  requestAnimationFrame(() => {
-    modal.classList.add('active');
-  });
-  const customDiv = document.getElementById('nonAdminCustomDateRange');
-  if (customDiv) customDiv.style.display = 'none';
-
-  // Highlight the currently active preset
-  highlightActivePreset();
-}
-
-function closeNonAdminPresetPicker() {
-  const modal = document.getElementById('nonAdminPresetPickerModal');
-  if (!modal) return;
-  modal.classList.remove('active');
-  // Wait for the animation to finish before hiding
-  setTimeout(() => {
-    modal.style.display = 'none';
-  }, 250);
-}
-
-function highlightActivePreset() {
-  document.querySelectorAll('.na-preset-option').forEach(el => {
-    el.classList.remove('active');
-    if (el.getAttribute('data-napreset') === nonAdminLastPreset) {
-      el.classList.add('active');
-    }
-  });
-}
 async function updateNonAdminReport(from, to) {
   if (!currentEmployee || currentEmployee.isAdmin) return;
   
@@ -16606,19 +15560,7 @@ async function finishLoginAfterVerification() {
   enableBarcodeScanner();
   refreshCategoryHighlighting();
 
-  // ✅ AUTO-CONNECT TO ESP32 WIFI PRINTER
-  // Runs silently — no user interaction, no failure if ESP32 offline
-  tryAutoConnectPrinter()
-    .then(success => {
-      if (success) {
-        console.log('✅ WiFi printer auto-connected on login');
-      } else {
-        console.log('ℹ️ WiFi printer not available — user can connect manually');
-      }
-    })
-    .catch(err => {
-      console.log('ℹ️ Printer auto-connect skipped:', err.message);
-    });
+  
 }
 
 async function loadInitialData() {
@@ -17891,40 +16833,67 @@ document.getElementById('collectSelectedBtn').addEventListener('click', async ()
   });
 
   // Toggle product details
-document.getElementById('toggleProductDetailsBtn').addEventListener('click', async () => {
-  productDetailsVisible = !productDetailsVisible;
-  if (productDetailsVisible) {
-    document.getElementById('productDetailsContainer').style.display = 'block';
-    document.getElementById('toggleProductDetailsBtn').innerText = '📦 Hide Product Details';
-    
-    if (currentEmployee && !currentEmployee.isAdmin) {
-      setTimeout(() => {
-        document.querySelectorAll('#adminReportModal .stat-item.breakdown').forEach(row => row.style.display = 'none');
-      }, 100);
+  document.getElementById('toggleProductDetailsBtn').addEventListener('click', async () => {
+    productDetailsVisible = !productDetailsVisible;
+    if (productDetailsVisible) {
+      document.getElementById('productDetailsContainer').style.display = 'block';
+      document.getElementById('toggleProductDetailsBtn').innerText = '📦 Hide Product Details';
+      
+      if (currentEmployee && !currentEmployee.isAdmin) {
+        setTimeout(() => {
+          document.querySelectorAll('#adminReportModal .stat-item.breakdown').forEach(row => row.style.display = 'none');
+        }, 100);
 
-      // ✅ Use the existing non-admin date state variables instead of a non-existent <select>
-      let from = nonAdminFrom;
-      let to = nonAdminTo;
-
-      // Fallback to today if nothing was set yet
-      if (!from || !to) {
-        from = to = getNonAdminTodayYMD();
+        const rangeSelect = document.getElementById('nonAdminDateRangeSelect');
+        const customDiv = document.getElementById('nonAdminCustomDateRange');
+        const fromDate = document.getElementById('nonAdminFromDate');
+        const toDate = document.getElementById('nonAdminToDate');
+        let from, to;
+        
+        const range = rangeSelect.value;
+        const now = new Date();
+        
+        if (range === 'today') {
+          from = to = getLocalDateString(now);
+        } else if (range === 'week') {
+          const start = new Date(now);
+          const dayOfWeek = now.getDay();
+          const diffToMonday = (dayOfWeek === 0 ? 6 : dayOfWeek - 1);
+          start.setDate(now.getDate() - diffToMonday);
+          from = getLocalDateString(start);
+          const end = new Date(start);
+          end.setDate(start.getDate() + 6);
+          to = getLocalDateString(end);
+        } else if (range === 'month') {
+          const start = new Date(now.getFullYear(), now.getMonth(), 1);
+          from = getLocalDateString(start);
+          const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+          to = getLocalDateString(end);
+        } else if (range === 'year') {
+          const start = new Date(now.getFullYear(), 0, 1);
+          from = getLocalDateString(start);
+          const end = new Date(now.getFullYear(), 11, 31);
+          to = getLocalDateString(end);
+        } else if (range === 'custom') {
+          from = fromDate.value;
+          to = toDate.value;
+          if (!from || !to) {
+            from = to = getLocalDateString(now);
+          }
+        }
+        
+        if (from && to) {
+          const productData = await fetchProductSalesReport(currentStore, currentEmployee.id, from, to);
+          renderProductDetails(productData);
+        }
+      } else {
+        await updateAdminReport();
       }
-
-      // Convert to UTC date strings (consistent with how updateNonAdminReport is called)
-      const utcFrom = new Date(from + 'T00:00:00Z').toISOString().split('T')[0];
-      const utcTo = new Date(to + 'T00:00:00Z').toISOString().split('T')[0];
-
-      const productData = await fetchProductSalesReport('all', currentEmployee.id, utcFrom, utcTo);
-      renderProductDetails(productData);
     } else {
-      await updateAdminReport();
+      document.getElementById('productDetailsContainer').style.display = 'none';
+      document.getElementById('toggleProductDetailsBtn').innerText = '📦 Show Product Details';
     }
-  } else {
-    document.getElementById('productDetailsContainer').style.display = 'none';
-    document.getElementById('toggleProductDetailsBtn').innerText = '📦 Show Product Details';
-  }
-});
+  });
 
   // Telegram modal
   document.getElementById('saveTelegramSettingsBtn').addEventListener('click', saveTelegramSettings);
@@ -17934,32 +16903,17 @@ document.getElementById('toggleProductDetailsBtn').addEventListener('click', asy
   // Login modal
   document.getElementById('closeLoginModal').addEventListener('click', resetLoginBarcodeBuffer);
 
-   // ==================== WIFI PRINTER BUTTON WIRING ====================
-  // Printer icon → open the new modal
-  document.getElementById('printerIconBtn')?.addEventListener('click', openPrinterModal);
-
-  // Close modal buttons
-  document.getElementById('closePrinterModal')?.addEventListener('click', () => {
-    document.getElementById('printerModal').style.display = 'none';
+  // Printer
+  document.getElementById('printerIconBtn').addEventListener('click', () => {
+    document.getElementById('printerModal').style.display = 'flex';
+    updatePrinterStatusUI();
   });
-  document.getElementById('closePrinterModalBtn')?.addEventListener('click', () => {
-    document.getElementById('printerModal').style.display = 'none';
+  document.getElementById('connectPrinterModalBtn').addEventListener('click', () => {
+    if (!isPrinterConnected) connectPrinter();
+    else disconnectPrinter();
   });
-
-  // WiFi printer action buttons
-  document.getElementById('autoConnectPrinterBtn')?.addEventListener('click', handleAutoConnect);
-  document.getElementById('scanPrinterBtn')?.addEventListener('click', handleScanPrinters);
-  document.getElementById('disconnectPrinterBtn')?.addEventListener('click', handleDisconnect);
-  document.getElementById('forgetPrinterBtn')?.addEventListener('click', handleForget);
-  document.getElementById('savePrinterIpBtn')?.addEventListener('click', savePrinterIp);
-  document.getElementById('confirmManualPairBtn')?.addEventListener('click', confirmManualPair);
-  document.getElementById('cancelManualPairBtn')?.addEventListener('click', () => {
-    const section = document.getElementById('manualPairSection');
-    if (section) {
-      section.style.display = 'none';
-      section.dataset.mac = '';
-    }
-  });
+  document.getElementById('closePrinterModal').addEventListener('click', () => document.getElementById('printerModal').style.display = 'none');
+  document.getElementById('closePrinterModalBtn').addEventListener('click', () => document.getElementById('printerModal').style.display = 'none');
 
   // Change PIN
   document.getElementById('sideChangePinBtn').addEventListener('click', wrapMenuAction(() => {
@@ -18004,6 +16958,7 @@ document.getElementById('toggleProductDetailsBtn').addEventListener('click', asy
     preloadedDataMap = {};
     cachedEmployees = [];
     employeesLastFetched = 0;
+	 window.location.reload();
   });
 
   // Back to categories
@@ -18251,7 +17206,7 @@ async function processPromoBarcode(code) {
 }
 async function printSettlementReportWithAnimation(store, date, totals) {
   return new Promise(async (resolve) => {
-   if (!isPrinterConnected || !wifiPrinterConnected) {
+    if (!isPrinterConnected || !printerCharacteristic) {
       await showAlertModal('Printer not connected', 'Settlement recorded but could not print report. Please connect printer.');
       resolve(false);
       return;
@@ -18375,7 +17330,7 @@ async function printSettlementReportWithAnimation(store, date, totals) {
   });
 }
 async function printPromoVoucher(description, voucherId, validFrom, validTill) {
-  if (!isPrinterConnected || !wifiPrinterConnected) return false;
+  if (!isPrinterConnected || !printerCharacteristic) return false;
 
   const encoder = new TextEncoder();
   const maxChars = document.getElementById('paperSizeSelectModal').value === '58' ? 32 : 48;
@@ -20063,14 +19018,6 @@ window.printerAPI = {
 
 console.log('✅ POS system initialized with Supabase');
 </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js')
-        .then(reg => console.log('SW registered:', reg))
-        .catch(err => console.error('SW registration failed:', err));
-    });
-  }
-</script>
+
 </body>
 </html>
