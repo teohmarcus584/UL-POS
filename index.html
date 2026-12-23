@@ -2390,6 +2390,585 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
   background: rgba(59, 130, 246, 0.1);
   color: #3b82f6;
 }
+
+/* ==================== APPLE WALLET 2-PASS LOYALTY ==================== */
+#customerBtn.wallet-btn-linked {
+  background: #111827 !important;
+  color: #f8fafc !important;
+  border-color: #111827 !important;
+}
+#customerBtn.wallet-btn-upgraded {
+  background: linear-gradient(135deg, #111827 0%, #065f46 100%) !important;
+  color: #ecfdf5 !important;
+  border-color: #059669 !important;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+.wallet-modal-container {
+  max-width: 480px !important;
+  width: 94%;
+  padding: 24px 22px 20px !important;
+  border-radius: 26px !important;
+  background: #f8fafc !important;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.28) !important;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.wallet-modal-header {
+  margin-bottom: 16px;
+  padding-right: 28px;
+}
+.wallet-modal-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+.wallet-modal-subtitle {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+.wallet-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wallet-stack-cart {
+  margin: 8px 0 10px;
+  gap: 8px;
+}
+.wallet-stack-modal {
+  gap: 14px;
+}
+
+.wallet-pass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 16px 18px 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.wallet-pass-compact {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+}
+.wallet-pass-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.16), transparent 48%);
+}
+.wallet-pass-sheen-ref {
+  background: radial-gradient(circle at 88% 0%, rgba(255, 255, 255, 0.65), transparent 52%);
+}
+
+.wallet-pass-member {
+  background: linear-gradient(145deg, #111827 0%, #1f2937 60%, #0f172a 100%);
+  color: #f8fafc;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.wallet-pass-member.is-waiting {
+  background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+}
+
+.wallet-pass-referral {
+  background: linear-gradient(145deg, #fffaf0 0%, #f7ebd2 100%);
+  color: #1f2937;
+  border: 1px solid rgba(180, 134, 54, 0.34);
+  box-shadow: 0 10px 22px rgba(146, 102, 24, 0.12);
+}
+.wallet-pass-referral.is-linked {
+  background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: rgba(5, 150, 105, 0.4);
+  box-shadow: 0 12px 24px rgba(5, 150, 105, 0.15);
+}
+.wallet-pass-referral.is-scanning {
+  border: 2px dashed #b45309;
+  animation: walletScanPulse 1.4s ease-in-out infinite;
+}
+.wallet-pass-referral.is-solo {
+  margin-top: 2px;
+}
+
+@keyframes walletScanPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(180, 83, 9, 0.08); }
+}
+
+.wallet-pass-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.wallet-pass-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+.wallet-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+}
+.wallet-brand-dot-ref {
+  background: #b45309;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18);
+}
+.wallet-pass-referral.is-linked .wallet-brand-dot-ref {
+  background: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+}
+.wallet-pass-slot {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  white-space: nowrap;
+}
+.wallet-pass-referral .wallet-pass-slot {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.wallet-pass-member-body,
+.wallet-ref-linked {
+  position: relative;
+  z-index: 1;
+}
+.wallet-ref-linked {
+  display: flex;
+  flex-direction: column;
+}
+.wallet-pass-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wallet-pass-label {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.68;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+.wallet-pass-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.wallet-pass-phone {
+  font-size: 0.78rem;
+  opacity: 0.78;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-pass-phone-large {
+  font-size: 1.08rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-pass-balance {
+  text-align: right;
+  flex-shrink: 0;
+}
+.wallet-pass-points-num {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-pass-points-unit {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.72;
+  margin-top: 3px;
+}
+
+.wallet-ref-headline {
+  position: relative;
+  z-index: 1;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #1f2937;
+}
+.wallet-ref-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 0.74rem;
+  color: #57534e;
+  margin-top: 2px;
+}
+
+.wallet-pass-divider {
+  position: relative;
+  z-index: 1;
+  height: 1px;
+  margin: 12px 0;
+  background: rgba(255, 255, 255, 0.14);
+}
+.wallet-pass-divider-subtle {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.wallet-pass-input-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wallet-pass-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 0 12px;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.wallet-pass-input::placeholder {
+  color: rgba(248, 250, 252, 0.62);
+}
+.wallet-pass-input:focus {
+  border-color: #34d399;
+  background: rgba(255, 255, 255, 0.18);
+}
+.wallet-pass-input-ref {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.82);
+  color: #0f172a;
+}
+.wallet-pass-input-ref::placeholder {
+  color: #78716c;
+}
+.wallet-pass-input-ref:focus {
+  border-color: #b45309;
+  background: #ffffff;
+}
+
+.wallet-pass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.wallet-pass-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.wallet-pass-btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+.wallet-pass-btn:focus-visible,
+.wallet-pass-link:focus-visible,
+.wallet-footer-btn:focus-visible,
+.wallet-footer-btn-ghost:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+.wallet-pass-btn-light {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.wallet-pass-btn-light:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+}
+.wallet-pass-btn-dark {
+  background: linear-gradient(180deg, #1f2937 0%, #0f172a 100%);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.wallet-pass-btn-dark:hover {
+  background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+}
+
+.wallet-pass-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wallet-pass-rate {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.88;
+}
+.wallet-pass-rate.is-upgraded {
+  color: #6ee7b7;
+  opacity: 1;
+}
+.wallet-pass-referral .wallet-pass-rate.is-upgraded {
+  color: #047857;
+}
+.wallet-pass-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wallet-pass-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f8fafc;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.wallet-pass-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.36);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.wallet-pass-link:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.wallet-pass-referral .wallet-pass-link {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #1f2937;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.wallet-pass-referral .wallet-pass-link:hover {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.26);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.wallet-pass-link.wallet-pass-link-primary,
+.wallet-pass-referral .wallet-pass-link.wallet-pass-link-primary {
+  height: 32px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #1f2937 0%, #0f172a 100%);
+  border-color: rgba(180, 134, 54, 0.35);
+  color: #fef3c7;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.wallet-pass-link.wallet-pass-link-primary:hover,
+.wallet-pass-referral .wallet-pass-link.wallet-pass-link-primary:hover {
+  background: linear-gradient(180deg, #334155 0%, #111827 100%);
+  border-color: rgba(180, 134, 54, 0.55);
+  color: #fffbeb;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28);
+}
+
+.wallet-pass-link.wallet-pass-link-danger {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.42);
+  color: #fecaca;
+}
+.wallet-pass-link.wallet-pass-link-danger:hover {
+  background: rgba(239, 68, 68, 0.32);
+  border-color: rgba(252, 165, 165, 0.65);
+  color: #ffffff;
+}
+
+.wallet-pass-referral .wallet-pass-link.wallet-pass-link-danger {
+  background: rgba(254, 226, 226, 0.92);
+  border-color: rgba(220, 38, 38, 0.28);
+  color: #b91c1c;
+  box-shadow: 0 2px 6px rgba(185, 28, 28, 0.08);
+}
+.wallet-pass-referral .wallet-pass-link.wallet-pass-link-danger:hover {
+  background: #fee2e2;
+  border-color: rgba(220, 38, 38, 0.48);
+  color: #991b1b;
+  box-shadow: 0 4px 10px rgba(185, 28, 28, 0.14);
+}
+
+.wallet-pass-barcode {
+  position: relative;
+  z-index: 1;
+  height: 20px;
+  margin-top: 12px;
+  border-radius: 6px;
+  opacity: 0.24;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px, #ffffff 2px,
+    transparent 2px, transparent 4px,
+    #ffffff 4px, #ffffff 5px,
+    transparent 5px, transparent 8px,
+    #ffffff 8px, #ffffff 11px,
+    transparent 11px, transparent 13px
+  );
+}
+.wallet-pass-barcode-ref {
+  opacity: 0.18;
+  background: repeating-linear-gradient(
+    90deg,
+    #0f172a 0px, #0f172a 2px,
+    transparent 2px, transparent 4px,
+    #0f172a 4px, #0f172a 5px,
+    transparent 5px, transparent 8px,
+    #0f172a 8px, #0f172a 11px,
+    transparent 11px, transparent 13px
+  );
+}
+
+.wallet-stack-cart .wallet-pass {
+  padding: 12px 14px;
+  border-radius: 16px;
+}
+.wallet-stack-cart .wallet-pass-top {
+  margin-bottom: 6px;
+}
+.wallet-stack-cart .wallet-pass-name {
+  font-size: 0.92rem;
+}
+.wallet-stack-cart .wallet-pass-points-num {
+  font-size: 1.45rem;
+}
+.wallet-stack-cart .wallet-pass-divider {
+  margin: 8px 0;
+}
+.wallet-stack-cart .wallet-pass-btn {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 0.76rem;
+  border-radius: 10px;
+}
+.wallet-stack-cart .wallet-pass-link {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 0.72rem;
+  border-radius: 9px;
+}
+
+.wallet-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wallet-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.wallet-footer-btn,
+.wallet-footer-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.wallet-footer-btn:hover,
+.wallet-footer-btn-ghost:hover {
+  transform: translateY(-1px);
+}
+.wallet-footer-btn:active,
+.wallet-footer-btn-ghost:active {
+  transform: translateY(0) scale(0.97);
+}
+.wallet-footer-btn {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.wallet-footer-btn:hover {
+  background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.26);
+}
+.wallet-footer-btn-primary {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.wallet-footer-btn-primary:hover {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.34);
+}
+.wallet-footer-btn-ghost {
+  background: #ffffff;
+  color: #334155;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+.wallet-footer-btn-ghost:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+.wallet-error-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
@@ -2489,7 +3068,7 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
         <div class="cart-title" id="cartTitle">🧾 Current Sale</div>
         <div class="cart-header-right">
           <select id="soldBySelectCart" class="sold-by-select-cart"><option value="">Loading...</option></select>
-          <div class="cart-header-buttons"><button id="customerBtn" class="cart-header-btn">👤 Customer</button><button id="clearCartBtn" class="cart-header-btn">🗑️ Clear</button></div>
+          <div class="cart-header-buttons"><button id="customerBtn" class="cart-header-btn">Points</button><button id="clearCartBtn" class="cart-header-btn">🗑️ Clear</button></div>
         </div>
       </div>
       <div id="customerInfoDisplay" style="display: none;"></div>
@@ -3018,14 +3597,133 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
 <div id="inputModal" class="modal-overlay"><div class="modal-container"><span class="close-modal" id="closeInputModal">×</span><div class="modal-title" id="inputModalTitle"></div><input type="text" id="inputModalField" class="modal-input" placeholder=""><div class="modal-buttons"><button class="modal-btn modal-btn-secondary" id="inputModalCancel">Cancel</button><button class="modal-btn modal-btn-primary" id="inputModalOk">OK</button></div></div></div>
 <div id="selectModal" class="modal-overlay"><div class="modal-container"><span class="close-modal" id="closeSelectModal">×</span><div class="modal-title" id="selectModalTitle"></div><select id="selectModalField" class="modal-select"></select><div class="modal-buttons"><button class="modal-btn modal-btn-secondary" id="selectModalCancel">Cancel</button><button class="modal-btn modal-btn-primary" id="selectModalOk">OK</button></div></div></div>
 
-<!-- Customer Modal -->
+<!-- Points Wallet Modal (Apple Wallet 2-Pass Stack) -->
 <div id="customerModal" class="modal-overlay">
-  <div class="modal-container" style="max-width: 500px;">
+  <div class="modal-container wallet-modal-container">
     <span class="close-modal" id="closeCustomerModal">×</span>
-    <div class="modal-title">👤 Customer Loyalty</div>
-    <div id="customerStep1"><div class="filter-group"><label>Phone Number (required)</label><input type="tel" id="customerPhone" class="modal-input" placeholder="+60 123456789"></div><div class="modal-buttons"><button id="findCustomerBtn" class="modal-btn modal-btn-primary">🔍 Find</button><button id="cancelCustomerStep1Btn" class="modal-btn modal-btn-secondary">Cancel</button></div></div>
-    <div id="customerStep2" style="display: none;"><div class="filter-group"><label>Phone Number</label><input type="tel" id="customerPhone2" class="modal-input" readonly disabled></div><div class="filter-group"><label>Customer Name</label><input type="text" id="customerName" class="modal-input" placeholder="Full name"></div><div class="filter-group"><label>Email (optional)</label><input type="email" id="customerEmail" class="modal-input" placeholder="email@example.com"></div><div class="filter-group"><label>Birthday (optional)</label><input type="date" id="customerBirthday" class="modal-input"></div><div class="filter-group"><label>Points</label><input type="text" id="customerPoints" class="modal-input" readonly disabled></div><div class="modal-buttons"><button id="saveCustomerBtn" class="modal-btn modal-btn-primary">💾 Save / Update</button><button id="cancelCustomerStep2Btn" class="modal-btn modal-btn-secondary">Cancel</button></div></div>
-    <div id="customerError" style="color:#ef4444; margin-top: 12px; display: none;"></div>
+    <div class="wallet-modal-header">
+      <div class="wallet-modal-title" id="walletModalTitle">Points</div>
+      <div class="wallet-modal-subtitle" id="walletModalSubtitle">RM 1 spent = 0.5 pts · Link a referral card for 1 pt each</div>
+    </div>
+
+    <div id="customerStep1">
+      <div class="wallet-stack wallet-stack-modal">
+        <!-- Card 1: Primary Member Pass (Customer B) -->
+        <div class="wallet-pass wallet-pass-member" id="modalMemberPass">
+          <div class="wallet-pass-sheen" aria-hidden="true"></div>
+          <div class="wallet-pass-top">
+            <div class="wallet-pass-brand">
+              <span class="wallet-brand-dot" aria-hidden="true"></span>
+              <span>ARMENIAN STREET FIND</span>
+            </div>
+            <div class="wallet-pass-slot">Card 1 · Member</div>
+          </div>
+
+          <div id="modalMemberSummary" class="wallet-pass-member-body">
+            <div class="wallet-pass-row">
+              <div>
+                <div class="wallet-pass-label">Member</div>
+                <div class="wallet-pass-name" id="modalMemberName">Scan or enter phone</div>
+                <div class="wallet-pass-phone" id="modalMemberPhone">Earn 0.5 pts per RM 1 spent</div>
+              </div>
+              <div class="wallet-pass-balance">
+                <div class="wallet-pass-points-num" id="modalMemberPoints">0</div>
+                <div class="wallet-pass-points-unit">points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wallet-pass-divider"></div>
+
+          <div class="wallet-pass-input-row" id="modalMemberInputRow">
+            <input type="text" id="customerPhone" class="wallet-pass-input" placeholder="Scan Card 1 barcode or +60 123456789" autocomplete="off">
+            <button type="button" id="findCustomerBtn" class="wallet-pass-btn wallet-pass-btn-light">Find</button>
+          </div>
+          <div class="wallet-pass-footer" id="modalMemberFooterRow" style="display: none;">
+            <div class="wallet-pass-rate" id="modalMemberRate">Standard rate · RM 1 = 0.5 pts</div>
+            <button type="button" id="removeMemberInModalBtn" class="wallet-pass-link wallet-pass-link-danger">Remove</button>
+          </div>
+          <div class="wallet-pass-barcode" aria-hidden="true"></div>
+        </div>
+
+        <!-- Card 2: Referral Pass (Customer A) -->
+        <div class="wallet-pass wallet-pass-referral" id="modalReferralPass" style="display: none;">
+          <div class="wallet-pass-sheen wallet-pass-sheen-ref" aria-hidden="true"></div>
+          <div class="wallet-pass-top">
+            <div class="wallet-pass-brand">
+              <span class="wallet-brand-dot wallet-brand-dot-ref" aria-hidden="true"></span>
+              <span>REFERRAL PASS</span>
+            </div>
+            <div class="wallet-pass-slot" id="modalReferralSlot">Card 2 · Optional</div>
+          </div>
+
+          <div id="referralPreviewInModal" class="wallet-ref-linked" style="display: none;"></div>
+
+          <div id="referralEntryInModal">
+            <div class="wallet-ref-headline">Enter referral to enjoy X2 the reward</div>
+            <div class="wallet-ref-sub">Optional · Both earn 1 pt per RM 1 (skip for 0.5 pts per RM 1).</div>
+            <div class="wallet-pass-divider wallet-pass-divider-subtle"></div>
+            <div class="wallet-pass-input-row">
+              <input type="text" id="referralBarcodeInput" class="wallet-pass-input wallet-pass-input-ref" placeholder="Scan Customer A barcode or phone" autocomplete="off">
+              <button type="button" id="applyReferralBtn" class="wallet-pass-btn wallet-pass-btn-dark">Apply</button>
+            </div>
+          </div>
+          <div class="wallet-pass-barcode wallet-pass-barcode-ref" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="wallet-modal-footer">
+        <button type="button" id="clearMemberInModalBtn" class="wallet-footer-btn-ghost" style="display: none;">Change Member</button>
+        <button type="button" id="cancelCustomerStep1Btn" class="wallet-footer-btn">Done</button>
+      </div>
+    </div>
+
+    <div id="customerStep2" style="display: none;">
+      <div class="wallet-pass wallet-pass-member wallet-pass-compact">
+        <div class="wallet-pass-sheen" aria-hidden="true"></div>
+        <div class="wallet-pass-top">
+          <div class="wallet-pass-brand">
+            <span class="wallet-brand-dot" aria-hidden="true"></span>
+            <span>ARMENIAN STREET FIND</span>
+          </div>
+          <div class="wallet-pass-slot">Member Details</div>
+        </div>
+        <div class="wallet-pass-row">
+          <div>
+            <div class="wallet-pass-label">Phone Number</div>
+            <div class="wallet-pass-phone-large" id="customerPhone2Preview">+60</div>
+          </div>
+          <div class="wallet-pass-balance">
+            <div class="wallet-pass-points-num" id="customerPointsPreview">0</div>
+            <div class="wallet-pass-points-unit">points</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wallet-form-grid">
+        <input type="hidden" id="customerPhone2">
+        <input type="hidden" id="customerPoints" value="0">
+        <div class="filter-group">
+          <label for="customerName">Customer Name</label>
+          <input type="text" id="customerName" class="modal-input" placeholder="Full name">
+        </div>
+        <div class="filter-group">
+          <label for="customerEmail">Email (optional)</label>
+          <input type="email" id="customerEmail" class="modal-input" placeholder="email@example.com">
+        </div>
+        <div class="filter-group">
+          <label for="customerBirthday">Birthday (optional)</label>
+          <input type="date" id="customerBirthday" class="modal-input">
+        </div>
+      </div>
+
+      <div class="wallet-modal-footer">
+        <button type="button" id="cancelCustomerStep2Btn" class="wallet-footer-btn-ghost">Cancel</button>
+        <button type="button" id="saveCustomerBtn" class="wallet-footer-btn wallet-footer-btn-primary">Save Member</button>
+      </div>
+    </div>
+
+    <div id="customerError" class="wallet-error-banner" style="display: none;"></div>
   </div>
 </div>
 
@@ -3181,6 +3879,12 @@ let updateStockTimeout = null;
 let stockHistory = [];
 let preloadedDataMap = {};
 let selectedCustomer = null;
+let referralCustomer = null;
+let referralScanMode = false;
+let referralOnlyModalMode = false;
+const LOYALTY_BASE_RATE = 0.5;
+const LOYALTY_REFERRAL_RATE = 1.0;
+const LOYALTY_REFERRAL_LOG_KEY = "loyaltyReferralTxLog";
 let loginInProgress = false;
 let lowStockFilterActive = false;
 let claimBarcodeBuffer = '';
@@ -3371,8 +4075,13 @@ async function switchToEmployee(newEmployee) {
   customDiscount = 0;
   staffDiscountActive = false;
   staffDiscount = 0;
-  selectedCustomer = null;
-  updateCustomerDisplay();
+  if (typeof resetLoyaltyCards === "function") {
+    resetLoyaltyCards();
+  } else {
+    selectedCustomer = null;
+    referralCustomer = null;
+    updateCustomerDisplay();
+  }
 
   currentEmployee = newEmployee;
   document.getElementById('employeeNameHeader').innerText = `👤 ${currentEmployee.name}`;
@@ -5506,7 +6215,7 @@ function updateCartUI() {
       // 3-state cycling: normal → special → free → normal
       if (item.offerState === 1) {
         // Special price state
-        specialCount = Math.min(item.specialQuantity || 1, item.quantity);AC
+        specialCount = Math.min(item.specialQuantity || 1, item.quantity);
         regularCount = item.quantity - specialCount;
         const regularTotal = regularCount * regularPrice;
         const specialTotal = specialCount * specialPrice;
@@ -6225,6 +6934,9 @@ async function completeCheckout(paymentMethod, cashReceived) {
     }
     const finalCustomer = customerToUse || sessionCustomer;
     
+    // ✅ Capture referral pass BEFORE clearCart() / resetLoyaltyCards()
+    const referralToUse = getActiveReferralCustomer();
+
     // ✅ Get customer phone number and ID
     const customerPhone = finalCustomer ? finalCustomer.phone : null;
     const customerId = finalCustomer ? finalCustomer.id : null;
@@ -6545,127 +7257,132 @@ async function completeCheckout(paymentMethod, cashReceived) {
       // ============================================================
       clearCart();
 
-      // ✅ UPDATE CUSTOMER POINTS
-      console.log('🔍 DEBUG: About to update customer points');
-      console.log('🔍 customerId:', customerId);
-      console.log('🔍 customerPhone:', customerPhone);
-      console.log('🔍 totalAmount:', totalAmount);
-      
-      if (customerPhone) {
+      // ✅ UPDATE CUSTOMER & REFERRAL POINTS (0.5x base, 1.0x each with referral)
+      if (customerPhone || customerId) {
         try {
-          const { data: customerData, error: customerError } = await supabase
-            .from('customers')
-            .select('id, points, name, phone')
-            .eq('phone', customerPhone)
-            .maybeSingle();
-          
-          if (customerError) {
-            console.error('❌ Error finding customer:', customerError);
-            throw customerError;
+          let customerData = null;
+          if (customerPhone) {
+            const { data: phoneData, error: customerError } = await supabase
+              .from("customers")
+              .select("id, points, name, phone")
+              .eq("phone", customerPhone)
+              .maybeSingle();
+            if (customerError) throw customerError;
+            customerData = phoneData;
           }
-          
+
+          if (!customerData && customerId) {
+            const { data: idData, error: idError } = await supabase
+              .from("customers")
+              .select("id, points, name, phone")
+              .eq("id", customerId)
+              .maybeSingle();
+            if (idError) throw idError;
+            customerData = idData;
+          }
+
           if (!customerData) {
-            console.warn('⚠️ Customer not found with phone:', customerPhone);
-            if (customerId) {
-              console.log('🔄 Trying to find by ID:', customerId);
-              const { data: idData, error: idError } = await supabase
-                .from('customers')
-                .select('id, points, name, phone')
-                .eq('id', customerId)
-                .maybeSingle();
-              
-              if (idError || !idData) {
-                throw new Error('Customer not found by phone or ID');
+            throw new Error("Customer not found by phone or ID");
+          }
+
+          const hasValidReferral = Boolean(referralToUse && !isSameCustomer(customerData, referralToUse));
+          const buyerRate = hasValidReferral ? LOYALTY_REFERRAL_RATE : LOYALTY_BASE_RATE;
+          const buyerPointsEarned = roundLoyaltyPoints(Math.max(0, totalAmount) * buyerRate);
+          const currentBuyerPoints = parseLoyaltyPoints(customerData.points);
+          const buyerResult = await updateCustomerPointsInSupabase(
+            customerData.id,
+            currentBuyerPoints + buyerPointsEarned
+          );
+          const buyerNewPoints = buyerResult.savedPoints;
+
+          let referrerSavedId = null;
+          let referrerSavedPhone = null;
+          let referrerSavedName = null;
+          let referrerPointsEarned = 0;
+          let referrerNewPoints = null;
+          let referrerErrorMsg = null;
+
+          if (hasValidReferral) {
+            try {
+              let refQuery = supabase
+                .from("customers")
+                .select("id, points, name, phone");
+              if (referralToUse.id !== undefined && referralToUse.id !== null) {
+                refQuery = refQuery.eq("id", referralToUse.id);
+              } else {
+                refQuery = refQuery.eq("phone", referralToUse.phone);
               }
-              customerData = idData;
-            } else {
-              throw new Error('Customer not found');
+              const { data: refData, error: refFetchError } = await refQuery.maybeSingle();
+              if (refFetchError) throw refFetchError;
+              if (!refData) {
+                throw new Error("Referral member not found");
+              }
+              if (!isSameCustomer(customerData, refData)) {
+                referrerPointsEarned = roundLoyaltyPoints(Math.max(0, totalAmount) * LOYALTY_REFERRAL_RATE);
+                const currentRefPoints = parseLoyaltyPoints(refData.points);
+                const refResult = await updateCustomerPointsInSupabase(
+                  refData.id,
+                  currentRefPoints + referrerPointsEarned
+                );
+                referrerSavedId = refData.id;
+                referrerSavedPhone = refData.phone || null;
+                referrerSavedName = refData.name || "Customer A";
+                referrerNewPoints = refResult.savedPoints;
+              }
+            } catch (refErr) {
+              console.error("❌ Failed to update referrer points:", refErr);
+              referrerErrorMsg = refErr.message || "Unknown referral error";
             }
           }
-          
-          console.log('✅ Customer found:', customerData);
-          
-          const pointsEarned = Math.floor(totalAmount);
-          console.log('========================================');
-          console.log('⭐ CUSTOMER POINTS UPDATE START');
-          console.log('👤 Customer:', customerData.name);
-          console.log('📱 Phone:', customerData.phone);
-          console.log('🆔 ID:', customerData.id);
-          console.log('💰 Total Amount:', totalAmount);
-          console.log('⭐ Points to Earn:', pointsEarned);
-          
-          const currentPoints = customerData.points || 0;
-          const newPoints = currentPoints + pointsEarned;
-          
-          console.log('📊 Current points:', currentPoints);
-          console.log('📊 New points:', newPoints);
-          
-          const { data: updateData, error: updateError } = await supabase
-            .from('customers')
-            .update({ points: newPoints })
-            .eq('id', customerData.id)
-            .select();
-          
-          if (updateError) {
-            console.error('❌ Error updating customer points:', updateError);
-            throw updateError;
+
+          recordLoyaltyTransaction(transaction.transaction_id, {
+            buyerId: customerData.id,
+            buyerPhone: customerData.phone || null,
+            buyerPoints: buyerPointsEarned,
+            referrerId: referrerSavedId,
+            referrerPhone: referrerSavedPhone,
+            referrerPoints: referrerPointsEarned,
+            rate: buyerRate,
+            total: totalAmount,
+            timestamp: new Date().toISOString()
+          });
+
+          const alertLines = [
+            `${customerData.name || "Member"} earned ${formatLoyaltyPoints(buyerPointsEarned)} pts (${buyerRate === 1 ? "1:1 referral rate" : "0.5 pts / RM 1"})`,
+            `New balance: ${formatLoyaltyPoints(buyerNewPoints)} pts`
+          ];
+          if (referrerSavedId) {
+            alertLines.push("");
+            alertLines.push(`Referral bonus — ${referrerSavedName} earned ${formatLoyaltyPoints(referrerPointsEarned)} pts`);
+            alertLines.push(`Referrer balance: ${formatLoyaltyPoints(referrerNewPoints)} pts`);
+          } else if (referrerErrorMsg) {
+            alertLines.push("");
+            alertLines.push(`Note: Referral bonus failed (${referrerErrorMsg}).`);
           }
-          
-          console.log('✅ Supabase update response:', updateData);
-          
-          const { data: verifyData, error: verifyError } = await supabase
-            .from('customers')
-            .select('id, points')
-            .eq('id', customerData.id)
-            .maybeSingle();
-          
-          if (verifyError) {
-            console.error('❌ Error verifying points:', verifyError);
-          } else {
-            console.log('✅ Verified points:', verifyData);
+          if (buyerResult.roundedToInt) {
+            alertLines.push("");
+            alertLines.push("(Rounded to whole number by database column.)");
           }
-          
-          const updatedCustomer = {
-            ...customerData,
-            points: newPoints
-          };
-          
-          if (selectedCustomer) {
-            selectedCustomer.points = newPoints;
-            selectedCustomer.id = customerData.id;
-            try {
-              sessionStorage.setItem('selectedCustomer', JSON.stringify(selectedCustomer));
-            } catch(e) {}
-          }
-          if (window.selectedCustomer) {
-            window.selectedCustomer.points = newPoints;
-            window.selectedCustomer.id = customerData.id;
-          }
-          
-          updateCustomerDisplay();
-          
-          console.log('✅ Points updated successfully!');
-          console.log('⭐ New total points:', newPoints);
-          console.log('========================================');
-          
-          await showAlertModal('⭐ Points Earned!', 
-            `${customerData.name || 'Customer'} earned ${pointsEarned} points!\n` +
-            `Total points: ${newPoints}`
-          );
-          
+
+          await showAlertModal("⭐ Points Earned!", alertLines.join("\n"));
         } catch (err) {
-          console.error('❌ Failed to update customer points:', err);
-          await showAlertModal('⚠️ Points Update Failed', 
+          console.error("❌ Failed to update customer points:", err);
+          await showAlertModal("⚠️ Points Update Failed",
             `Transaction completed but points update failed.\n` +
-            `Error: ${err.message || 'Unknown error'}\n` +
+            `Error: ${err.message || "Unknown error"}\n` +
             `Please contact support to have points added manually.`
           );
+        } finally {
+          resetLoyaltyCards();
         }
       } else {
-        console.log('ℹ️ No customer selected, skipping points update');
+        if (referralToUse) {
+          resetLoyaltyCards();
+        }
+        console.log("ℹ️ No customer selected, skipping points update");
       }
-      
-      renderProductGrid();
+
+            renderProductGrid();
       
       await showAlertModal('✅ Transaction Complete!', 
         `Transaction ID: ${transaction.transaction_id}\n` +
@@ -8193,81 +8910,93 @@ async function processRefund(transactionId, store) {
     }
 
     // ✅ ============================================================
-    // ✅ DEDUCT CUSTOMER POINTS DURING REFUND
+    // ✅ DEDUCT CUSTOMER & REFERRAL POINTS DURING REFUND
     // ✅ ============================================================
-    
     const customerPhone = transaction.customer_phone;
     const customerId = transaction.customer_id;
-    
-    console.log('🔍 Checking for customer points deduction:', { customerPhone, customerId });
-    
-    if (customerPhone || customerId) {
+    const loggedTx = getLoyaltyTransaction(transaction.transaction_id);
+
+    if (customerPhone || customerId || (loggedTx && (loggedTx.buyerId || loggedTx.buyerPhone))) {
       try {
-        let query = supabase.from('customers').select('id, points, name, phone');
-        
-        if (customerPhone) {
-          query = query.eq('phone', customerPhone);
+        let customerData = null;
+        let query = supabase.from("customers").select("id, points, name, phone");
+        if (loggedTx && loggedTx.buyerId) {
+          query = query.eq("id", loggedTx.buyerId);
+        } else if (customerPhone || (loggedTx && loggedTx.buyerPhone)) {
+          query = query.eq("phone", customerPhone || loggedTx.buyerPhone);
         } else if (customerId) {
-          query = query.eq('id', customerId);
+          query = query.eq("id", customerId);
         }
-        
-        const { data: customerData, error: customerError } = await query.maybeSingle();
-        
+
+        const { data: foundBuyer, error: customerError } = await query.maybeSingle();
         if (customerError) {
-          console.error('❌ Error finding customer:', customerError);
-        } else if (customerData) {
+          console.error("❌ Error finding customer for refund:", customerError);
+        } else {
+          customerData = foundBuyer;
+        }
+
+        if (customerData) {
           const originalAmount = Math.abs(transaction.total);
-          const pointsToDeduct = Math.floor(originalAmount);
-          const currentPoints = customerData.points || 0;
-          const newPoints = Math.max(0, currentPoints - pointsToDeduct);
-          
-          console.log('========================================');
-          console.log('⭐ CUSTOMER POINTS DEDUCTION START');
-          console.log('👤 Customer:', customerData.name);
-          console.log('📱 Phone:', customerData.phone);
-          console.log('💰 Refund Amount:', originalAmount.toFixed(2));
-          console.log('⭐ Points to Deduct:', pointsToDeduct);
-          console.log('📊 Current points:', currentPoints);
-          console.log('📊 New points:', newPoints);
-          
-          const { error: updateError } = await supabase
-            .from('customers')
-            .update({ points: newPoints })
-            .eq('id', customerData.id);
-          
-          if (updateError) {
-            console.error('❌ Error deducting points:', updateError);
-            await showAlertModal('⚠️ Points Deduction Failed',
-              `Refund processed but points could not be deducted.\n\n` +
-              `Error: ${updateError.message}\n` +
-              `Please manually adjust customer points.`
-            );
-          } else {
-            console.log('✅ Points deducted successfully!');
-            console.log(`⭐ New total points: ${newPoints}`);
-            console.log('========================================');
-            
-            if (selectedCustomer && selectedCustomer.id === customerData.id) {
-              selectedCustomer.points = newPoints;
-              try {
-                sessionStorage.setItem('selectedCustomer', JSON.stringify(selectedCustomer));
-              } catch(e) {}
-              updateCustomerDisplay();
+          const buyerPointsToDeduct = (loggedTx && Number.isFinite(Number(loggedTx.buyerPoints)))
+            ? parseLoyaltyPoints(loggedTx.buyerPoints)
+            : roundLoyaltyPoints(originalAmount * LOYALTY_BASE_RATE);
+          const currentPoints = parseLoyaltyPoints(customerData.points);
+          const buyerResult = await updateCustomerPointsInSupabase(
+            customerData.id,
+            Math.max(0, currentPoints - buyerPointsToDeduct)
+          );
+          const newPoints = buyerResult.savedPoints;
+
+          if (selectedCustomer && isSameCustomer(selectedCustomer, customerData)) {
+            selectedCustomer.points = newPoints;
+            if (window.selectedCustomer && isSameCustomer(window.selectedCustomer, customerData)) {
+              window.selectedCustomer.points = newPoints;
+            }
+            updateCustomerDisplay();
+          }
+
+          if (loggedTx && loggedTx.referrerId && parseLoyaltyPoints(loggedTx.referrerPoints) > 0) {
+            try {
+              const refPointsToDeduct = parseLoyaltyPoints(loggedTx.referrerPoints);
+              let refQuery = supabase.from("customers").select("id, points, name, phone");
+              if (loggedTx.referrerId) {
+                refQuery = refQuery.eq("id", loggedTx.referrerId);
+              } else if (loggedTx.referrerPhone) {
+                refQuery = refQuery.eq("phone", loggedTx.referrerPhone);
+              }
+              const { data: refData, error: refFetchError } = await refQuery.maybeSingle();
+              if (!refFetchError && refData) {
+                const currentRefPoints = parseLoyaltyPoints(refData.points);
+                const refResult = await updateCustomerPointsInSupabase(
+                  refData.id,
+                  Math.max(0, currentRefPoints - refPointsToDeduct)
+                );
+                const activeRef = getActiveReferralCustomer();
+                if (activeRef && isSameCustomer(activeRef, refData)) {
+                  activeRef.points = refResult.savedPoints;
+                  updateCustomerDisplay();
+                }
+              }
+            } catch (refErr) {
+              console.error("❌ Referrer points reversal error:", refErr);
+              await showAlertModal("⚠️ Referrer Points Warning",
+                `Refund processed, but referrer bonus points could not be reversed.\n\n` +
+                `Error: ${refErr.message || "Unknown error"}\n` +
+                `Please manually adjust the referrer account.`
+              );
             }
           }
-        } else {
-          console.log('ℹ️ No customer found for this transaction, skipping points deduction');
         }
       } catch (err) {
-        console.error('❌ Points deduction error:', err);
-        await showAlertModal('⚠️ Points Deduction Warning',
+        console.error("❌ Points deduction error:", err);
+        await showAlertModal("⚠️ Points Deduction Warning",
           `Refund processed but points deduction failed.\n\n` +
           `Error: ${err.message}\n` +
           `Please manually adjust customer points if needed.`
         );
       }
     } else {
-      console.log('ℹ️ No customer associated with this transaction, skipping points deduction');
+      console.log("ℹ️ No customer associated with this transaction, skipping points deduction");
     }
 
     // ✅ IRS Reporting for refunds (Card and Alipay)
@@ -10584,6 +11313,351 @@ function resetPinHideTimer() {
 }
 // ==================== CUSTOMER FUNCTIONS ====================
 
+function roundLoyaltyPoints(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return 0;
+  return Math.round((num + Number.EPSILON) * 100) / 100;
+}
+
+function parseLoyaltyPoints(value) {
+  const num = parseFloat(value);
+  return Number.isFinite(num) ? roundLoyaltyPoints(num) : 0;
+}
+
+function formatLoyaltyPoints(value) {
+  const rounded = roundLoyaltyPoints(value);
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0$/, '');
+}
+
+function normalizePhoneDigits(raw) {
+  if (!raw) return '';
+  let digits = String(raw).replace(/\D/g, '');
+  if (digits.startsWith('60')) return digits;
+  if (digits.startsWith('0')) return '60' + digits.substring(1);
+  return digits;
+}
+
+function isSameCustomer(a, b) {
+  if (!a || !b) return false;
+  if (a.id !== undefined && a.id !== null && b.id !== undefined && b.id !== null && String(a.id) === String(b.id)) {
+    return true;
+  }
+  const phoneA = normalizePhoneDigits(a.phone);
+  const phoneB = normalizePhoneDigits(b.phone);
+  return Boolean(phoneA && phoneB && phoneA === phoneB);
+}
+
+function stripLoyaltyCardPrefix(raw) {
+  return String(raw || '').trim().replace(/^(LOYALTY|CUST|CUSTOMER|CARD|REF|REFERRAL)\s*[:#_-]\s*/i, '').trim();
+}
+
+function getActiveReferralCustomer() {
+  if (referralCustomer) return referralCustomer;
+  if (window.referralCustomer) return window.referralCustomer;
+  return null;
+}
+
+function setReferralCustomer(customer) {
+  referralCustomer = customer || null;
+  window.referralCustomer = customer || null;
+  referralScanMode = false;
+  try { sessionStorage.removeItem('referralCustomer'); } catch (e) {}
+  updateReferralModalPreview();
+  updateCustomerDisplay();
+}
+
+function clearReferralCustomer(shouldRender = true) {
+  referralCustomer = null;
+  window.referralCustomer = null;
+  referralScanMode = false;
+  try { sessionStorage.removeItem('referralCustomer'); } catch (e) {}
+  if (shouldRender) {
+    updateReferralModalPreview();
+    updateCustomerDisplay();
+  }
+}
+
+function resetLoyaltyCards() {
+  selectedCustomer = null;
+  window.selectedCustomer = null;
+  referralCustomer = null;
+  window.referralCustomer = null;
+  referralScanMode = false;
+  referralOnlyModalMode = false;
+  try {
+    sessionStorage.removeItem('selectedCustomer');
+    sessionStorage.removeItem('referralCustomer');
+  } catch (e) {}
+
+  const phoneInput = document.getElementById('customerPhone');
+  const refInput = document.getElementById('referralBarcodeInput');
+  const step1 = document.getElementById('customerStep1');
+  const step2 = document.getElementById('customerStep2');
+  const errDiv = document.getElementById('customerError');
+  if (phoneInput) phoneInput.value = '';
+  if (refInput) refInput.value = '';
+  if (step1) step1.style.display = 'block';
+  if (step2) step2.style.display = 'none';
+  if (errDiv) errDiv.style.display = 'none';
+
+  updateReferralModalPreview();
+  updateCustomerDisplay();
+}
+
+function restoreReferralFromSession() {
+  referralCustomer = null;
+  window.referralCustomer = null;
+  try { sessionStorage.removeItem('referralCustomer'); } catch (e) {}
+  return false;
+}
+
+function recordLoyaltyTransaction(txId, record) {
+  if (!txId) return;
+  try {
+    const log = JSON.parse(localStorage.getItem(LOYALTY_REFERRAL_LOG_KEY) || '{}');
+    log[txId] = record;
+    const keys = Object.keys(log);
+    if (keys.length > 300) {
+      keys.slice(0, keys.length - 300).forEach(k => delete log[k]);
+    }
+    localStorage.setItem(LOYALTY_REFERRAL_LOG_KEY, JSON.stringify(log));
+  } catch (e) {}
+}
+
+function getLoyaltyTransaction(txId) {
+  if (!txId) return null;
+  try {
+    const log = JSON.parse(localStorage.getItem(LOYALTY_REFERRAL_LOG_KEY) || '{}');
+    return log[txId] || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function updateCustomerPointsInSupabase(customerId, targetPoints) {
+  const rounded = roundLoyaltyPoints(Math.max(0, targetPoints));
+  let { data, error } = await supabase
+    .from('customers')
+    .update({ points: rounded })
+    .eq('id', customerId)
+    .select();
+
+  if (error) {
+    const msg = String(error.message || '').toLowerCase();
+    // Fallback cleanly if Supabase `customers.points` column is integer type
+    if (msg.includes('invalid input syntax') && msg.includes('integer') && !Number.isInteger(rounded)) {
+      const intPoints = Math.round(rounded);
+      const retry = await supabase
+        .from('customers')
+        .update({ points: intPoints })
+        .eq('id', customerId)
+        .select();
+      if (retry.error) throw retry.error;
+      return { data: retry.data, savedPoints: intPoints, roundedToInt: true };
+    }
+    throw error;
+  }
+
+  return { data, savedPoints: rounded, roundedToInt: false };
+}
+
+async function findCustomerByLoyaltyBarcode(rawCode) {
+  const cleaned = stripLoyaltyCardPrefix(rawCode);
+  if (!cleaned) return null;
+
+  // 1. Try phone variations (+60..., raw digits, raw text)
+  const digits = cleaned.replace(/\D/g, '');
+  const phoneCandidates = [];
+  if (digits.length >= 6) {
+    phoneCandidates.push(formatPhoneNumber(digits));
+    if (digits.startsWith('0')) phoneCandidates.push('+60' + digits.substring(1));
+    if (digits.startsWith('60')) phoneCandidates.push('+' + digits);
+    phoneCandidates.push(digits);
+  }
+  if (!phoneCandidates.includes(cleaned) && (cleaned.startsWith('+') || digits.length >= 6)) {
+    phoneCandidates.push(cleaned);
+  }
+
+  for (const phoneCandidate of [...new Set(phoneCandidates)]) {
+    const found = await fetchCustomerByPhone(phoneCandidate);
+    if (found) {
+      found.points = parseLoyaltyPoints(found.points);
+      return found;
+    }
+  }
+
+  // 2. Try matching customer ID directly (numeric ID or UUID)
+  const looksLikeUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleaned);
+  const looksLikeShortId = /^\d{1,8}$/.test(cleaned);
+  if (looksLikeUuid || looksLikeShortId) {
+    try {
+      const { data, error } = await supabase
+        .from('customers')
+        .select('*')
+        .eq('id', cleaned)
+        .maybeSingle();
+      if (!error && data) {
+        data.points = parseLoyaltyPoints(data.points);
+        return data;
+      }
+    } catch (e) {}
+  }
+
+  return null;
+}
+
+function updateModalMemberPreview() {
+  const nameEl = document.getElementById('modalMemberName');
+  const phoneEl = document.getElementById('modalMemberPhone');
+  const ptsEl = document.getElementById('modalMemberPoints');
+  const passEl = document.getElementById('modalMemberPass');
+  const refPassEl = document.getElementById('modalReferralPass');
+  const changeBtn = document.getElementById('clearMemberInModalBtn');
+  const inputRow = document.getElementById('modalMemberInputRow');
+  const footerRow = document.getElementById('modalMemberFooterRow');
+  const rateEl = document.getElementById('modalMemberRate');
+  const activeRef = getActiveReferralCustomer();
+  const hasValidRef = Boolean(selectedCustomer && activeRef && !isSameCustomer(selectedCustomer, activeRef));
+
+  if (referralOnlyModalMode) {
+    if (passEl) passEl.style.display = 'none';
+    if (changeBtn) changeBtn.style.display = 'none';
+    if (refPassEl) {
+      refPassEl.style.display = 'block';
+      refPassEl.classList.add('is-solo');
+    }
+    return;
+  }
+
+  if (passEl) passEl.style.display = 'block';
+  if (refPassEl) refPassEl.classList.remove('is-solo');
+  if (changeBtn) changeBtn.style.display = 'none';
+
+  if (selectedCustomer) {
+    if (nameEl) nameEl.textContent = selectedCustomer.name || 'Member';
+    if (phoneEl) phoneEl.textContent = selectedCustomer.phone || '';
+    if (ptsEl) ptsEl.textContent = formatLoyaltyPoints(selectedCustomer.points || 0);
+    if (passEl) passEl.classList.remove('is-waiting');
+    if (inputRow) inputRow.style.display = 'none';
+    if (footerRow) footerRow.style.display = 'flex';
+    if (rateEl) {
+      rateEl.textContent = hasValidRef
+        ? 'Referral upgrade · RM 1 = 1 pt each'
+        : 'Standard rate · RM 1 = 0.5 pts';
+      rateEl.classList.toggle('is-upgraded', hasValidRef);
+    }
+    if (refPassEl) refPassEl.style.display = 'block';
+  } else {
+    if (nameEl) nameEl.textContent = 'Scan or enter phone';
+    if (phoneEl) phoneEl.textContent = 'Find Customer B first to continue';
+    if (ptsEl) ptsEl.textContent = '0';
+    if (passEl) passEl.classList.add('is-waiting');
+    if (inputRow) inputRow.style.display = 'flex';
+    if (footerRow) footerRow.style.display = 'none';
+    if (refPassEl) refPassEl.style.display = 'none';
+  }
+}
+
+function updateReferralModalPreview() {
+  const preview = document.getElementById('referralPreviewInModal');
+  const entry = document.getElementById('referralEntryInModal');
+  const passEl = document.getElementById('modalReferralPass');
+  const slotEl = document.getElementById('modalReferralSlot');
+  const activeRef = getActiveReferralCustomer();
+
+  if (passEl) passEl.classList.toggle('is-linked', Boolean(activeRef));
+  if (slotEl) {
+    slotEl.textContent = activeRef
+      ? 'Card 2 · Linked'
+      : (referralOnlyModalMode ? 'Card 2 · Customer A' : 'Card 2 · Optional');
+  }
+
+  if (preview && entry) {
+    if (activeRef) {
+      preview.innerHTML = `
+        <div class="wallet-pass-row">
+          <div>
+            <div class="wallet-pass-label">Referred By</div>
+            <div class="wallet-pass-name">${escapeHtml(activeRef.name || 'Customer A')}</div>
+            <div class="wallet-pass-phone">${escapeHtml(activeRef.phone || '')}</div>
+          </div>
+          <div class="wallet-pass-balance">
+            <div class="wallet-pass-points-num">${formatLoyaltyPoints(activeRef.points || 0)}</div>
+            <div class="wallet-pass-points-unit">points</div>
+          </div>
+        </div>
+        <div class="wallet-pass-divider wallet-pass-divider-subtle"></div>
+        <div class="wallet-pass-footer">
+          <div class="wallet-pass-rate is-upgraded">THEY BUY RM 1, YOU GET 1 POINT REWARD</div>
+          <button type="button" class="wallet-pass-link wallet-pass-link-danger" id="clearReferralInModalBtn">Remove</button>
+        </div>
+      `;
+      preview.style.display = 'flex';
+      entry.style.display = 'none';
+      const clearBtn = document.getElementById('clearReferralInModalBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => clearReferralCustomer(true));
+      }
+    } else {
+      preview.innerHTML = '';
+      preview.style.display = 'none';
+      entry.style.display = 'block';
+    }
+  }
+  updateModalMemberPreview();
+}
+
+async function applyReferralFromInput(rawInput) {
+  const code = String(rawInput || '').trim();
+  if (!code) {
+    showCustomerError('Please scan or enter Customer A\'s card barcode or phone.');
+    return false;
+  }
+  showLoading('Finding referral card...');
+  const refCust = await findCustomerByLoyaltyBarcode(code);
+  hideLoading();
+
+  if (!refCust) {
+    showCustomerError(`Referral card "${code}" not found. Register Customer A first.`);
+    return false;
+  }
+
+  if (selectedCustomer && isSameCustomer(selectedCustomer, refCust)) {
+    showCustomerError('Customer A (referrer) and Customer B (buyer) must be different customers.');
+    return false;
+  }
+
+  const errDiv = document.getElementById('customerError');
+  if (errDiv) errDiv.style.display = 'none';
+  setReferralCustomer(refCust);
+  const refInput = document.getElementById('referralBarcodeInput');
+  if (refInput) refInput.value = '';
+  const buyerInput = document.getElementById('customerPhone');
+  if (!referralOnlyModalMode && buyerInput && document.getElementById('customerModal')?.style.display === 'flex') {
+    buyerInput.focus();
+  }
+  return true;
+}
+
+function toggleReferralScanMode() {
+  referralScanMode = !referralScanMode;
+  updateCustomerDisplay();
+  if (referralScanMode) {
+    showAlertModal('Scan Referral Card (Card 2)',
+      'Flash Customer A\'s card barcode now.\n\n' +
+      'Then scan Customer B\'s card — both earn 1 pt per RM 1 on checkout.'
+    );
+  }
+}
+
+function saveCustomerLocalSelection(customer) {
+  if (!customer) return;
+  customer.points = parseLoyaltyPoints(customer.points);
+  window.selectedCustomer = customer;
+  selectedCustomer = customer;
+  try { sessionStorage.removeItem('selectedCustomer'); } catch (e) {}
+}
+
 async function fetchCustomerByPhone(phone) {
   try {
     const { data, error } = await supabase
@@ -10591,7 +11665,6 @@ async function fetchCustomerByPhone(phone) {
       .select('*')
       .eq('phone', phone)
       .maybeSingle();
-    
     if (error) throw error;
     return data;
   } catch (err) {
@@ -10602,15 +11675,7 @@ async function fetchCustomerByPhone(phone) {
 
 async function saveCustomer(customerData) {
   try {
-    // ✅ Ensure points is a number
-    const points = parseInt(customerData.points) || 0;
-    
-    console.log('💾 Saving customer:', {
-      phone: customerData.phone,
-      name: customerData.name,
-      points: points
-    });
-    
+    const points = parseLoyaltyPoints(customerData.points);
     const { data, error } = await supabase
       .from('customers')
       .upsert([{
@@ -10622,13 +11687,7 @@ async function saveCustomer(customerData) {
       }], { onConflict: 'phone' })
       .select()
       .single();
-    
-    if (error) {
-      console.error('❌ Error saving customer:', error);
-      throw error;
-    }
-    
-    console.log('✅ Customer saved:', data);
+    if (error) throw error;
     return data;
   } catch (err) {
     console.error('Error saving customer:', err);
@@ -10638,36 +11697,216 @@ async function saveCustomer(customerData) {
 
 function updateCustomerDisplay() {
   const display = document.getElementById('customerInfoDisplay');
+  const customerBtn = document.getElementById('customerBtn');
+  const activeRef = getActiveReferralCustomer();
+  const hasValidRef = Boolean(selectedCustomer && activeRef && !isSameCustomer(selectedCustomer, activeRef));
+
+  if (customerBtn) {
+    customerBtn.classList.toggle('wallet-btn-linked', Boolean(selectedCustomer && !hasValidRef));
+    customerBtn.classList.toggle('wallet-btn-upgraded', hasValidRef);
+    if (hasValidRef) {
+      customerBtn.textContent = `Points · 1:1`;
+    } else if (selectedCustomer) {
+      customerBtn.textContent = `Points · ${formatLoyaltyPoints(selectedCustomer.points || 0)}`;
+    } else if (activeRef) {
+      customerBtn.textContent = 'Points · Ref';
+    } else {
+      customerBtn.textContent = 'Points';
+    }
+  }
+
   if (!display) return;
-  
-  if (selectedCustomer) {
-    display.innerHTML = `
-      <div class="customer-info">
-        <div class="customer-name">👤 ${escapeHtml(selectedCustomer.name || 'Customer')} (${escapeHtml(selectedCustomer.phone)})</div>
-        <div class="customer-points">⭐ Points: ${selectedCustomer.points || 0}</div>
-        <button id="removeCustomerBtn" class="cart-header-btn" style="font-size:0.7rem; padding:2px 10px;">Remove</button>
+
+  if (!selectedCustomer && !activeRef && !referralScanMode) {
+    display.style.display = 'none';
+    display.innerHTML = '';
+    return;
+  }
+
+  const card1Html = selectedCustomer
+    ? `
+      <div class="wallet-pass wallet-pass-member">
+        <div class="wallet-pass-sheen" aria-hidden="true"></div>
+        <div class="wallet-pass-top">
+          <div class="wallet-pass-brand">
+            <span class="wallet-brand-dot" aria-hidden="true"></span>
+            <span>ARMENIAN STREET FIND</span>
+          </div>
+          <div class="wallet-pass-slot">Card 1 · Member</div>
+        </div>
+        <div class="wallet-pass-row">
+          <div>
+            <div class="wallet-pass-name">${escapeHtml(selectedCustomer.name || 'Member')}</div>
+            <div class="wallet-pass-phone">${escapeHtml(selectedCustomer.phone || '')}</div>
+          </div>
+          <div class="wallet-pass-balance">
+            <div class="wallet-pass-points-num">${formatLoyaltyPoints(selectedCustomer.points || 0)}</div>
+            <div class="wallet-pass-points-unit">points</div>
+          </div>
+        </div>
+        <div class="wallet-pass-divider"></div>
+        <div class="wallet-pass-footer">
+          <div class="wallet-pass-rate ${hasValidRef ? 'is-upgraded' : ''}">
+            ${hasValidRef ? 'Referral upgrade · RM 1 = 1 pt each' : 'Standard rate · RM 1 = 0.5 pts'}
+          </div>
+          <div class="wallet-pass-actions">
+            <button type="button" class="wallet-pass-link" id="openWalletFromCardBtn">Edit</button>
+            <button type="button" class="wallet-pass-link wallet-pass-link-danger" id="removeCustomerBtn">Remove</button>
+          </div>
+        </div>
+      </div>
+    `
+    : `
+      <div class="wallet-pass wallet-pass-member is-waiting">
+        <div class="wallet-pass-sheen" aria-hidden="true"></div>
+        <div class="wallet-pass-top">
+          <div class="wallet-pass-brand">
+            <span class="wallet-brand-dot" aria-hidden="true"></span>
+            <span>ARMENIAN STREET FIND</span>
+          </div>
+          <div class="wallet-pass-slot">Card 1 · Member</div>
+        </div>
+        <div class="wallet-pass-row">
+          <div>
+            <div class="wallet-pass-name">${activeRef ? 'Scan Customer B card' : 'No member selected'}</div>
+            <div class="wallet-pass-phone">${activeRef ? 'Both earn 1 pt per RM 1 at checkout' : 'Scan card or open Points wallet'}</div>
+          </div>
+          <div class="wallet-pass-actions">
+            <button type="button" class="wallet-pass-btn wallet-pass-btn-light" id="scanBuyerAfterRefBtn">Scan Card 1</button>
+          </div>
+        </div>
       </div>
     `;
-    display.style.display = 'block';
-    
-    const removeBtn = document.getElementById('removeCustomerBtn');
-    if (removeBtn) {
-      removeBtn.addEventListener('click', () => {
-        selectedCustomer = null;
-        window.selectedCustomer = null;
-        try {
-          sessionStorage.removeItem('selectedCustomer');
-        } catch(e) {}
-        updateCustomerDisplay();
-        console.log('👤 Customer removed');
-      });
-    }
+
+  let card2Html = '';
+  if (activeRef) {
+    card2Html = `
+      <div class="wallet-pass wallet-pass-referral is-linked">
+        <div class="wallet-pass-top">
+          <div class="wallet-pass-brand">
+            <span class="wallet-brand-dot wallet-brand-dot-ref" aria-hidden="true"></span>
+            <span>REFERRAL PASS</span>
+          </div>
+          <div class="wallet-pass-slot">Card 2 · Linked</div>
+        </div>
+        <div class="wallet-pass-row">
+          <div>
+            <div class="wallet-pass-name">${escapeHtml(activeRef.name || 'Customer A')}</div>
+            <div class="wallet-pass-phone">${escapeHtml(activeRef.phone || '')}</div>
+          </div>
+          <div class="wallet-pass-balance">
+            <div class="wallet-pass-points-num">${formatLoyaltyPoints(activeRef.points || 0)}</div>
+            <div class="wallet-pass-points-unit">points</div>
+          </div>
+        </div>
+        <div class="wallet-pass-divider wallet-pass-divider-subtle"></div>
+        <div class="wallet-pass-footer">
+          <div class="wallet-pass-rate is-upgraded">THEY BUY RM 1, YOU GET 1 POINT REWARD</div>
+          <div class="wallet-pass-actions">
+            <button type="button" class="wallet-pass-link" id="openWalletFromRefCardBtn">Edit</button>
+            <button type="button" class="wallet-pass-link wallet-pass-link-danger" id="removeReferralBtn">Remove</button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (referralScanMode) {
+    card2Html = `
+      <div class="wallet-pass wallet-pass-referral is-scanning">
+        <div class="wallet-pass-top">
+          <div class="wallet-pass-brand">
+            <span class="wallet-brand-dot wallet-brand-dot-ref" aria-hidden="true"></span>
+            <span>REFERRAL PASS</span>
+          </div>
+          <div class="wallet-pass-slot">Card 2 · Scanning</div>
+        </div>
+        <div class="wallet-ref-headline">Flash Customer A's barcode now</div>
+        <div class="wallet-ref-sub">Enter referral to enjoy X2 the reward.</div>
+        <div class="wallet-pass-divider wallet-pass-divider-subtle"></div>
+        <div class="wallet-pass-footer">
+          <button type="button" class="wallet-pass-link" id="openWalletForRefBtn">Type Phone</button>
+          <button type="button" class="wallet-pass-link wallet-pass-link-danger" id="cancelReferralScanBtn">Cancel</button>
+        </div>
+      </div>
+    `;
   } else {
-    display.style.display = 'none';
+    card2Html = `
+      <div class="wallet-pass wallet-pass-referral">
+        <div class="wallet-pass-top">
+          <div class="wallet-pass-brand">
+            <span class="wallet-brand-dot wallet-brand-dot-ref" aria-hidden="true"></span>
+            <span>REFERRAL PASS</span>
+          </div>
+          <div class="wallet-pass-slot">Card 2 · Optional</div>
+        </div>
+        <div class="wallet-pass-footer">
+          <div>
+            <div class="wallet-ref-headline" style="font-size:0.84rem;">Enter referral to enjoy X2 the reward</div>
+            <div class="wallet-ref-sub">Both cards earn 1 pt per RM 1 (skip for 0.5 pts)</div>
+          </div>
+          <div class="wallet-pass-actions">
+            <button type="button" class="wallet-pass-link wallet-pass-link-primary" id="quickAddReferralBtn">Scan Card 2</button>
+          </div>
+        </div>
+      </div>
+    `;
   }
+
+  display.innerHTML = `<div class="wallet-stack wallet-stack-cart">${card1Html}${card2Html}</div>`;
+  display.style.display = 'block';
+
+  const removeBtn = document.getElementById('removeCustomerBtn');
+  if (removeBtn) {
+    removeBtn.addEventListener('click', () => {
+      selectedCustomer = null;
+      window.selectedCustomer = null;
+      try { sessionStorage.removeItem('selectedCustomer'); } catch (e) {}
+      updateCustomerDisplay();
+    });
+  }
+  const openRefEditBtn = document.getElementById('openWalletFromRefCardBtn');
+  if (openRefEditBtn) openRefEditBtn.addEventListener('click', showReferralModal);
+  const removeRefBtn = document.getElementById('removeReferralBtn');
+  if (removeRefBtn) removeRefBtn.addEventListener('click', () => clearReferralCustomer(true));
+  const quickAddRefBtn = document.getElementById('quickAddReferralBtn');
+  if (quickAddRefBtn) quickAddRefBtn.addEventListener('click', showReferralModal);
+  const cancelRefBtn = document.getElementById('cancelReferralScanBtn');
+  if (cancelRefBtn) cancelRefBtn.addEventListener('click', () => { referralScanMode = false; updateCustomerDisplay(); });
+  const scanBuyerBtn = document.getElementById('scanBuyerAfterRefBtn');
+  if (scanBuyerBtn) scanBuyerBtn.addEventListener('click', () => showCustomerModal());
+  const openWalletBtn = document.getElementById('openWalletFromCardBtn');
+  if (openWalletBtn) openWalletBtn.addEventListener('click', () => showCustomerModal());
+  const openWalletForRefBtn = document.getElementById('openWalletForRefBtn');
+  if (openWalletForRefBtn) openWalletForRefBtn.addEventListener('click', showReferralModal);
 }
 
-function showCustomerModal() {
+function showReferralModal() {
+  referralScanMode = false;
+  showCustomerModal({ referralOnly: true });
+}
+
+function closeCustomerModalClean() {
+  const modal = document.getElementById('customerModal');
+  if (modal) modal.style.display = 'none';
+  referralOnlyModalMode = false;
+  const refPassEl = document.getElementById('modalReferralPass');
+  if (refPassEl) refPassEl.classList.remove('is-solo');
+  const memberPassEl = document.getElementById('modalMemberPass');
+  if (memberPassEl) memberPassEl.style.display = 'block';
+}
+
+function showCustomerModal(options) {
+  const isRefOnly = Boolean(options && typeof options === 'object' && options.referralOnly === true);
+  referralOnlyModalMode = isRefOnly;
+
+  const titleEl = document.getElementById('walletModalTitle');
+  const subtitleEl = document.getElementById('walletModalSubtitle');
+  if (titleEl) titleEl.textContent = isRefOnly ? 'Referral Pass' : 'Points';
+  if (subtitleEl) {
+    subtitleEl.textContent = isRefOnly
+      ? 'Scan Customer A\'s card to enjoy X2 the reward'
+      : 'RM 1 spent = 0.5 pts · Link a referral card for 1 pt each';
+  }
+
   document.getElementById('customerStep1').style.display = 'block';
   document.getElementById('customerStep2').style.display = 'none';
   document.getElementById('customerPhone').value = '';
@@ -10676,140 +11915,133 @@ function showCustomerModal() {
   document.getElementById('customerEmail').value = '';
   document.getElementById('customerBirthday').value = '';
   document.getElementById('customerPoints').value = '';
+  const refInput = document.getElementById('referralBarcodeInput');
+  if (refInput) refInput.value = '';
   document.getElementById('customerError').style.display = 'none';
+  updateReferralModalPreview();
   document.getElementById('customerModal').style.display = 'flex';
+  const focusEl = (isRefOnly || (selectedCustomer && !getActiveReferralCustomer()))
+    ? document.getElementById('referralBarcodeInput')
+    : document.getElementById('customerPhone');
+  if (focusEl) setTimeout(() => { try { focusEl.focus(); } catch (e) {} }, 50);
 }
 
 function formatPhoneNumber(raw) {
-  let digits = raw.replace(/\D/g, '');
-  if (digits.startsWith('60')) {
-    digits = '+' + digits;
-  } else if (digits.startsWith('0')) {
-    digits = '+60' + digits.substring(1);
-  } else if (!digits.startsWith('+')) {
-    digits = '+60' + digits;
-  }
+  let digits = String(raw || '').replace(/\D/g, '');
+  if (digits.startsWith('60')) digits = '+' + digits;
+  else if (digits.startsWith('0')) digits = '+60' + digits.substring(1);
+  else if (!digits.startsWith('+')) digits = '+60' + digits;
   return digits;
 }
 
 async function findCustomer() {
-  let phone = document.getElementById('customerPhone').value.trim();
-  if (!phone) {
-    showCustomerError('Please enter a phone number');
+  const rawInput = document.getElementById('customerPhone').value.trim();
+  if (!rawInput) {
+    showCustomerError('Please scan Customer B\'s barcode or enter a phone number.');
     return;
   }
-  phone = formatPhoneNumber(phone);
-  showLoading('Searching customer...');
-  const customer = await fetchCustomerByPhone(phone);
+  showLoading('Searching member...');
+  const customer = await findCustomerByLoyaltyBarcode(rawInput);
   hideLoading();
+
+  const errDiv = document.getElementById('customerError');
   if (customer) {
-    // ✅ Ensure points is a number
-    customer.points = parseInt(customer.points) || 0;
-    
-    console.log('✅ Customer found:', {
-      id: customer.id,
-      name: customer.name,
-      phone: customer.phone,
-      points: customer.points
-    });
-    
-    // ✅ Set BOTH the global and local variables
-    window.selectedCustomer = customer;
-    selectedCustomer = customer;
-    
-    // ✅ Also store in sessionStorage for persistence
-    try {
-      sessionStorage.setItem('selectedCustomer', JSON.stringify(customer));
-    } catch(e) {
-      console.warn('Could not save to sessionStorage:', e);
+    const activeRef = getActiveReferralCustomer();
+    if (activeRef && isSameCustomer(activeRef, customer)) {
+      clearReferralCustomer(false);
     }
-    
-    document.getElementById('customerStep1').style.display = 'none';
-    document.getElementById('customerStep2').style.display = 'block';
-    document.getElementById('customerPhone2').value = customer.phone;
-    document.getElementById('customerName').value = customer.name || '';
-    document.getElementById('customerEmail').value = customer.email || '';
-    let birthdayValue = '';
-    if (customer.birthday) {
-      if (customer.birthday.includes('T')) birthdayValue = customer.birthday.split('T')[0];
-      else birthdayValue = customer.birthday;
-    }
-    document.getElementById('customerBirthday').value = birthdayValue;
-    document.getElementById('customerPoints').value = customer.points || 0;
+
+    saveCustomerLocalSelection(customer);
+    if (errDiv) errDiv.style.display = 'none';
+    document.getElementById('customerPhone').value = '';
+    document.getElementById('customerStep2').style.display = 'none';
+    document.getElementById('customerStep1').style.display = 'block';
+    updateReferralModalPreview();
     updateCustomerDisplay();
-    
-    console.log('✅ selectedCustomer set to:', selectedCustomer);
-    console.log('✅ window.selectedCustomer set to:', window.selectedCustomer);
-    
-    await showAlertModal('Customer Found', `Customer ${customer.name || 'found'} with ${customer.points || 0} points.`);
+
+    const refInput = document.getElementById('referralBarcodeInput');
+    if (refInput && !getActiveReferralCustomer()) {
+      setTimeout(() => { try { refInput.focus(); } catch (e) {} }, 60);
+    }
   } else {
+    const phone = formatPhoneNumber(stripLoyaltyCardPrefix(rawInput));
     document.getElementById('customerStep1').style.display = 'none';
     document.getElementById('customerStep2').style.display = 'block';
     document.getElementById('customerPhone2').value = phone;
+    const phonePrev = document.getElementById('customerPhone2Preview');
+    if (phonePrev) phonePrev.textContent = phone;
+    document.getElementById('customerName').value = '';
+    document.getElementById('customerEmail').value = '';
+    document.getElementById('customerBirthday').value = '';
     document.getElementById('customerPoints').value = '0';
+    const ptsPrev = document.getElementById('customerPointsPreview');
+    if (ptsPrev) ptsPrev.textContent = '0';
     selectedCustomer = null;
     window.selectedCustomer = null;
-    try {
-      sessionStorage.removeItem('selectedCustomer');
-    } catch(e) {}
-    showCustomerError('Customer not found. Fill in details and click Save to create new customer.');
+    try { sessionStorage.removeItem('selectedCustomer'); } catch (e) {}
+    updateCustomerDisplay();
+    showCustomerError('Member not found. Fill in details below to register.');
+    const nameEl = document.getElementById('customerName');
+    if (nameEl) setTimeout(() => { try { nameEl.focus(); } catch (e) {} }, 60);
   }
 }
 
 async function saveCustomerFromModal() {
   const phone = document.getElementById('customerPhone2').value.trim();
   if (!phone) {
-    showCustomerError('Phone number is required');
+    showCustomerError('Phone number is required.');
     return;
   }
   const name = document.getElementById('customerName').value.trim();
   const email = document.getElementById('customerEmail').value.trim();
   const birthday = document.getElementById('customerBirthday').value;
-  const points = parseInt(document.getElementById('customerPoints').value) || 0;
-  showLoading('Saving customer...');
+  const points = parseLoyaltyPoints(document.getElementById('customerPoints').value);
+  showLoading('Saving member...');
   const customer = await saveCustomer({ phone, name, email, birthday, points });
   hideLoading();
   if (customer) {
-    // ✅ Set BOTH the global and local variables
-    window.selectedCustomer = customer;
-    selectedCustomer = customer;
-    
-    // ✅ Store in sessionStorage for persistence
-    try {
-      sessionStorage.setItem('selectedCustomer', JSON.stringify(customer));
-    } catch(e) {
-      console.warn('Could not save to sessionStorage:', e);
+    const activeRef = getActiveReferralCustomer();
+    if (activeRef && isSameCustomer(activeRef, customer)) {
+      clearReferralCustomer(false);
     }
-    
+    saveCustomerLocalSelection(customer);
+    const errDiv = document.getElementById('customerError');
+    if (errDiv) errDiv.style.display = 'none';
+    document.getElementById('customerPhone').value = '';
+    document.getElementById('customerStep2').style.display = 'none';
+    document.getElementById('customerStep1').style.display = 'block';
+    updateReferralModalPreview();
     updateCustomerDisplay();
-    document.getElementById('customerModal').style.display = 'none';
-    console.log('✅ Customer saved and selected:', selectedCustomer);
-    await showAlertModal('Success', `Customer ${customer.name || 'saved'} successfully.`);
+
+    const refInput = document.getElementById('referralBarcodeInput');
+    if (refInput && !getActiveReferralCustomer()) {
+      setTimeout(() => { try { refInput.focus(); } catch (e) {} }, 60);
+    }
   } else {
-    showCustomerError('Failed to save customer. Check connection.');
+    showCustomerError('Failed to save member. Check connection.');
   }
 }
-// ==================== RESTORE CUSTOMER FROM SESSION ====================
 
 function restoreCustomerFromSession() {
-  try {
-    const saved = sessionStorage.getItem('selectedCustomer');
-    if (saved) {
-      const customer = JSON.parse(saved);
-      console.log('🔄 Restored customer from session:', customer);
-      window.selectedCustomer = customer;
-      selectedCustomer = customer;
-      updateCustomerDisplay();
-      return true;
-    }
-  } catch(e) {
-    console.warn('Could not restore customer from session:', e);
+  if (typeof resetLoyaltyCards === 'function') {
+    resetLoyaltyCards();
+  } else {
+    selectedCustomer = null;
+    window.selectedCustomer = null;
+    referralCustomer = null;
+    window.referralCustomer = null;
+    referralScanMode = false;
+    try {
+      sessionStorage.removeItem('selectedCustomer');
+      sessionStorage.removeItem('referralCustomer');
+    } catch (e) {}
+    updateCustomerDisplay();
   }
   return false;
 }
 
-// ✅ Call it immediately after defining the function
 restoreCustomerFromSession();
+
 function showCustomerError(msg) {
   const errorDiv = document.getElementById('customerError');
   errorDiv.innerText = msg;
@@ -16137,6 +17369,72 @@ async function processBarcode() {
     resetBarcodeBuffer();
     return;
   }
+
+  // Loyalty & referral card barcode handling (before product ID lookup)
+  const isRefPrefixed = /^(REF|REFERRAL)\s*[:#_-]/i.test(code);
+  const isLoyaltyPrefixed = /^(LOYALTY|CUST|CUSTOMER|CARD)\s*[:#_-]/i.test(code);
+  const strippedCardDigits = code.replace(/[\s\-()]/g, "");
+  const looksLikePhoneBarcode = /^(\+?60|01)\d{7,10}$/.test(strippedCardDigits);
+  const looksLikeUuidBarcode = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code);
+  const matchesProductId = products.some(p => String(p.id) === code);
+
+  if (referralScanMode || isRefPrefixed) {
+    showLoading("Finding referral card...");
+    let refCust = null;
+    try {
+      refCust = await findCustomerByLoyaltyBarcode(code);
+    } finally {
+      hideLoading();
+    }
+    if (refCust) {
+      if (selectedCustomer && isSameCustomer(selectedCustomer, refCust)) {
+        await showAlertModal("Same Customer", "Customer A (referrer) and Customer B (buyer) must be different customers.");
+      } else {
+        setReferralCustomer(refCust);
+        const statusSpan = document.getElementById("barcodeStatus");
+        if (statusSpan) {
+          statusSpan.style.background = "#fef3c7";
+          setTimeout(() => { statusSpan.style.background = "#e8f5e9"; }, 250);
+        }
+      }
+    } else {
+      await showAlertModal("Referral Card Not Found", `No member found for "${code}".`);
+    }
+    resetBarcodeBuffer();
+    return;
+  }
+
+  const looksLikeLoyaltyCard = isLoyaltyPrefixed || looksLikePhoneBarcode || looksLikeUuidBarcode;
+  if (looksLikeLoyaltyCard && !matchesProductId) {
+    showLoading("Finding member card...");
+    let memberCust = null;
+    try {
+      memberCust = await findCustomerByLoyaltyBarcode(code);
+    } finally {
+      hideLoading();
+    }
+    if (memberCust) {
+      const activeRef = getActiveReferralCustomer();
+      if (activeRef && isSameCustomer(activeRef, memberCust)) {
+        clearReferralCustomer(false);
+      }
+      saveCustomerLocalSelection(memberCust);
+      updateReferralModalPreview();
+      updateCustomerDisplay();
+      const statusSpan = document.getElementById("barcodeStatus");
+      if (statusSpan) {
+        statusSpan.style.background = "#dbeafe";
+        setTimeout(() => { statusSpan.style.background = "#e8f5e9"; }, 250);
+      }
+      resetBarcodeBuffer();
+      return;
+    }
+    if (isLoyaltyPrefixed) {
+      await showAlertModal("Member Card Not Found", `No member found for "${code}".`);
+      resetBarcodeBuffer();
+      return;
+    }
+  }
   
   const product = products.find(p => String(p.id) === code);
   if (!product) {
@@ -16225,13 +17523,41 @@ document.addEventListener('DOMContentLoaded', function() {
 // ✅ Stock History buttons
   document.getElementById('saveStockHistoryBtn').addEventListener('click', saveStockHistoryToSheet);
   document.getElementById('clearStockHistoryBtn').addEventListener('click', clearStockHistory);
-  // Customer modal
-  document.getElementById('customerBtn').addEventListener('click', showCustomerModal);
-  document.getElementById('findCustomerBtn').addEventListener('click', findCustomer);
-  document.getElementById('saveCustomerBtn').addEventListener('click', saveCustomerFromModal);
-  document.getElementById('cancelCustomerStep1Btn').addEventListener('click', () => document.getElementById('customerModal').style.display = 'none');
-  document.getElementById('cancelCustomerStep2Btn').addEventListener('click', () => document.getElementById('customerModal').style.display = 'none');
-  document.getElementById('closeCustomerModal').addEventListener('click', () => document.getElementById('customerModal').style.display = 'none');
+  // Points Wallet (Customer Loyalty & Referral) modal
+  document.getElementById('customerBtn')?.addEventListener('click', () => showCustomerModal());
+  document.getElementById('findCustomerBtn')?.addEventListener('click', findCustomer);
+  document.getElementById('customerPhone')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      findCustomer();
+    }
+  });
+  document.getElementById('applyReferralBtn')?.addEventListener('click', () => {
+    applyReferralFromInput(document.getElementById('referralBarcodeInput')?.value || '');
+  });
+  document.getElementById('referralBarcodeInput')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyReferralFromInput(e.currentTarget.value);
+    }
+  });
+  const clearMemberSelectionInModal = () => {
+    selectedCustomer = null;
+    window.selectedCustomer = null;
+    try { sessionStorage.removeItem('selectedCustomer'); } catch (e) {}
+    const errDiv = document.getElementById('customerError');
+    if (errDiv) errDiv.style.display = 'none';
+    updateReferralModalPreview();
+    updateCustomerDisplay();
+    const phoneInput = document.getElementById('customerPhone');
+    if (phoneInput) setTimeout(() => { try { phoneInput.focus(); } catch (e) {} }, 40);
+  };
+  document.getElementById('clearMemberInModalBtn')?.addEventListener('click', clearMemberSelectionInModal);
+  document.getElementById('removeMemberInModalBtn')?.addEventListener('click', clearMemberSelectionInModal);
+  document.getElementById('saveCustomerBtn')?.addEventListener('click', saveCustomerFromModal);
+  document.getElementById('cancelCustomerStep1Btn')?.addEventListener('click', closeCustomerModalClean);
+  document.getElementById('cancelCustomerStep2Btn')?.addEventListener('click', closeCustomerModalClean);
+  document.getElementById('closeCustomerModal')?.addEventListener('click', closeCustomerModalClean);
 
   // Claim prize modal
   document.getElementById('closeClaimPrizeModal').addEventListener('click', () => {
@@ -16957,8 +18283,13 @@ if (telegramAccounts && checkData.length > 0) {
     document.getElementById('loginError').innerText = '';
     cart = [];
     products = [];
-    selectedCustomer = null;
-    updateCustomerDisplay();
+    if (typeof resetLoyaltyCards === "function") {
+      resetLoyaltyCards();
+    } else {
+      selectedCustomer = null;
+      referralCustomer = null;
+      updateCustomerDisplay();
+    }
     renderProductGrid();
     initialDataPromise = null;
     preloadedDataMap = {};
@@ -18821,8 +20152,13 @@ async function switchStore(storeId) {
   customDiscount = 0;
   staffDiscountActive = false;
   staffDiscount = 0;
-  selectedCustomer = null;
-  updateCustomerDisplay();
+  if (typeof resetLoyaltyCards === "function") {
+    resetLoyaltyCards();
+  } else {
+    selectedCustomer = null;
+    referralCustomer = null;
+    updateCustomerDisplay();
+  }
   
   // Reload products
   await fetchProductsFromSheet(true);
