@@ -4,7 +4,19 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes, viewport-fit=cover">
-  <title>POS System | Smart Sync + Local Cache</title>
+  <title>UL Perfumerie POS</title>
+  <meta name="description" content="Point of sale system with smart sync, loyalty points, and dual-mode WiFi ESP32 and Bluetooth thermal printer support." />
+  <meta property="og:title" content="UL Perfumerie POS" />
+  <meta property="og:description" content="Point of sale system with smart sync, loyalty points, and dual-mode WiFi ESP32 and Bluetooth thermal printer support." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="UL POS" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -3282,6 +3294,44 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
   font-size: 0.82rem;
   font-weight: 600;
 }
+.pwa-install-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, transform 0.15s;
+}
+.pwa-install-btn:hover { background: #1d4ed8; }
+.pwa-offline-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: #d97706;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+}
+.pwa-offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
@@ -3336,6 +3386,7 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
 	   <button id="promoVoucherBtn" class="cart-header-btn" title="Print Promo Voucher">🎟️ Promo Voucher</button>
       <span id="barcodeStatus" class="cashier-info" style="background:#e8f5e9; color:#2c7a4b;">📷 Barcode ready</span>
       <button id="logoutHeaderBtn" class="logout-header-btn">🚪 Logout</button>
+      <button id="pwaInstallHeaderBtn" class="pwa-install-btn" style="display: none;" title="Install UL Perfumerie POS App">📲 Install App</button>
       <button id="printerIconBtn" class="printer-icon-btn" title="Printer settings">🖨️ <span class="printer-mode-tag" id="printerHeaderModeTag">WiFi</span></button>
     </div>
   </div>
@@ -3533,7 +3584,7 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
     <!-- WIFI (ESP32 BRIDGE) PANEL -->
     <div id="wifiPrinterPanel" class="printer-panel active">
       <div id="wifiMixedContentWarning" class="printer-warning-box">
-        <strong>HTTPS Mixed-Content Blocked:</strong> Your browser blocks direct <code>http://</code> requests to a local ESP32 bridge while this page is loaded over HTTPS. Open the POS over HTTP on your local network, configure an HTTPS bridge URL, or switch to <strong>Bluetooth (Direct)</strong> mode.
+        <strong>HTTPS + Local ESP32 Bridge:</strong> Tap <strong>⚡ Auto Connect</strong> to connect. If your browser blocks <code>http://</code> requests from HTTPS, open browser <strong>Site settings → Insecure content → Allow</strong> and reload, configure an <code>https://</code> bridge URL, open the POS over HTTP, or switch to <strong>Bluetooth (Direct)</strong>.
       </div>
 
       <div class="printer-ip-row">
@@ -3587,11 +3638,7 @@ body:not(.admin-mode) #adminReportModal .stat-item.breakdown {
         <strong>ESP32 v16 detected:</strong> Auto double-encode compatibility is active. For fastest, 100% binary-safe receipt logo printing, flash the updated <a href="/esp32_bt_printer_bridge.ino" download="esp32_bt_printer_bridge.ino" style="color:#1d4ed8;font-weight:700;">v17 firmware (.ino)</a>.
       </div>
 
-      <div class="printer-helper-note" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <span>
-          <a href="/esp32_bt_printer_bridge.ino" download="esp32_bt_printer_bridge.ino">Firmware v17 (.ino)</a> ·
-          <a href="/pos.html" download="UL-Perfumerie-POS-v2-Standalone.html">Standalone POS (.html)</a>
-        </span>
+      <div class="printer-helper-note" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
         <button type="button" id="resetEsp32WifiBtn" style="background:none;border:none;color:#dc2626;font-size:0.76rem;font-weight:600;cursor:pointer;padding:2px 4px;text-decoration:underline;">
           Reset ESP32 WiFi
         </button>
@@ -8420,13 +8467,36 @@ let btPrinterName = '';
 
 // Unified flag
 let isPrinterConnected = false;
+let wifiMixedContentBlockDetected = false;
 
-function isBlockedMixedContentEsp32Url(url) {
-  return (
-    window.location.protocol === 'https:' &&
-    typeof url === 'string' &&
-    url.trim().toLowerCase().startsWith('http://')
-  );
+function isMixedContentEsp32Url(url) {
+  if (window.location.protocol !== 'https:' || typeof url !== 'string') return false;
+  const trimmed = url.trim().toLowerCase();
+  if (!trimmed.startsWith('http://')) return false;
+  try {
+    const host = new URL(trimmed).hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return false;
+  } catch (e) {}
+  return true;
+}
+
+function isNetworkFetchError(err) {
+  if (!err) return false;
+  if (err.name === 'TypeError') return true;
+  const msg = String(err.message || err).toLowerCase();
+  return /failed to fetch|networkerror|load failed|mixed content|insecure|err_failed/.test(msg);
+}
+
+function formatWifiFetchError(err, fallbackMsg = 'Could not reach printer bridge') {
+  if (err?.name === 'AbortError') {
+    return `Printer bridge timed out at ${ESP32_PRINTER_URL}`;
+  }
+  if (isMixedContentEsp32Url(ESP32_PRINTER_URL) && isNetworkFetchError(err)) {
+    wifiMixedContentBlockDetected = true;
+    refreshPrinterModeUI();
+    return `Browser blocked http:// request to ${ESP32_PRINTER_URL} over HTTPS. Allow "Insecure content" in browser Site settings and reload, use an https:// bridge URL, open the POS over HTTP, or switch to Bluetooth (Direct) mode.`;
+  }
+  return err?.message || fallbackMsg;
 }
 
 function isPrinterReady() {
@@ -8504,7 +8574,23 @@ function refreshPrinterModeUI() {
   if (btPanel) btPanel.classList.toggle('active', !isWifiTab);
 
   if (mixedWarning) {
-    mixedWarning.style.display = isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL) ? 'block' : 'none';
+    const showMixedBanner = isMixedContentEsp32Url(ESP32_PRINTER_URL) && !wifiPrinterConnected;
+    mixedWarning.style.display = showMixedBanner ? 'block' : 'none';
+    if (showMixedBanner) {
+      if (wifiMixedContentBlockDetected) {
+        mixedWarning.style.background = '#fff7ed';
+        mixedWarning.style.borderColor = '#fdba74';
+        mixedWarning.style.borderLeftColor = '#f97316';
+        mixedWarning.style.color = '#9a3412';
+        mixedWarning.innerHTML = '<strong>HTTPS Mixed-Content Blocked by Browser:</strong> Your browser blocked the direct <code>http://</code> request to the local ESP32 bridge. Click the lock/tune icon in your address bar → <strong>Site settings</strong> → set <strong>Insecure content</strong> to <strong>Allow</strong> and reload, use an <code>https://</code> bridge URL, open the POS over HTTP, or switch to <strong>Bluetooth (Direct)</strong>.';
+      } else {
+        mixedWarning.style.background = '#eff6ff';
+        mixedWarning.style.borderColor = '#93c5fd';
+        mixedWarning.style.borderLeftColor = '#2563eb';
+        mixedWarning.style.color = '#1e40af';
+        mixedWarning.innerHTML = '<strong>HTTPS + Local ESP32 Bridge:</strong> Tap <strong>⚡ Auto Connect</strong> to connect. If your browser blocks <code>http://</code> requests from HTTPS, set <strong>Site settings → Insecure content → Allow</strong> and reload, configure an <code>https://</code> bridge URL, open the POS over HTTP, or switch to <strong>Bluetooth (Direct)</strong>.';
+      }
+    }
   }
   const fwNote = document.getElementById('esp32FwUpgradeNote');
   if (fwNote) {
@@ -8566,12 +8652,12 @@ function updatePrinterStatusUI() {
       setPrinterModalStatus('✅', btPrinterName || 'Bluetooth Printer', 'Connected directly via Web Bluetooth', '#059669');
     }
   } else if (printerMode === 'wifi') {
-    const blocked = isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL);
+    const blocked = wifiMixedContentBlockDetected && isMixedContentEsp32Url(ESP32_PRINTER_URL);
     setPrinterModalStatus(
       blocked ? '⚠️' : '⚪',
       'Not Connected',
       blocked
-        ? 'Blocked by HTTPS mixed-content policy — use Bluetooth or HTTP LAN'
+        ? 'Browser blocked http:// over HTTPS — allow Insecure content in Site settings or use Bluetooth'
         : `ESP32 Bridge target: ${ESP32_PRINTER_URL}`,
       blocked ? '#f97316' : '#64748b'
     );
@@ -8619,12 +8705,6 @@ async function connectWifiPrinter() {
   setPrinterModalStatus('🔄', 'Checking ESP32 Bridge...', ESP32_PRINTER_URL, '#3b82f6');
 
   try {
-    if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) {
-      throw new Error(
-        `Local WiFi printer (${ESP32_PRINTER_URL}) cannot be reached from an HTTPS page. Open the POS over HTTP on your local network, configure an HTTPS bridge URL, or switch to Bluetooth mode.`
-      );
-    }
-
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 3500);
     let statusRes;
@@ -8645,6 +8725,7 @@ async function connectWifiPrinter() {
     wifiPrinterFw = status.fw || 'v16';
     if (status.pin) wifiPrinterPin = String(status.pin);
 
+    wifiMixedContentBlockDetected = false;
     if (status.bt_connected === true) {
       if (btPrinterConnected) disconnectBluetoothPrinter();
       wifiPrinterConnected = true;
@@ -8692,9 +8773,7 @@ async function connectWifiPrinter() {
     if (modal) modal.style.display = 'none';
     return true;
   } catch (err) {
-    const friendlyMsg = err?.name === 'AbortError'
-      ? `Printer bridge timed out at ${ESP32_PRINTER_URL}`
-      : (err?.message || 'Could not reach printer bridge');
+    const friendlyMsg = formatWifiFetchError(err, 'Could not reach printer bridge');
     console.warn('WiFi printer unavailable:', friendlyMsg);
     setPrinterModalStatus('❌', 'Connection Failed', friendlyMsg, '#ef4444');
     throw new Error(friendlyMsg);
@@ -8810,6 +8889,9 @@ async function postWifiChunk(formBody, chunkIndex, totalChunks, chunkMeta = {}) 
     try {
       res = await sendOnce();
     } catch (retryErr) {
+      if (isMixedContentEsp32Url(ESP32_PRINTER_URL) && isNetworkFetchError(retryErr)) {
+        throw new Error(formatWifiFetchError(retryErr));
+      }
       throw new Error(
         `Connection reset at ${ESP32_PRINTER_URL}/print (chunk ${chunkIndex + 1}/${totalChunks}). ` +
         `Check that the ESP32 is powered on, on the same WiFi, and not rebooting.`
@@ -8847,6 +8929,7 @@ async function postWifiChunk(formBody, chunkIndex, totalChunks, chunkMeta = {}) 
   }
 
   const rawOkText = await res.text();
+  wifiMixedContentBlockDetected = false;
   let result;
   try {
     result = JSON.parse(rawOkText);
@@ -8860,10 +8943,6 @@ async function postWifiChunk(formBody, chunkIndex, totalChunks, chunkMeta = {}) 
 }
 
 async function sendWifiData(data) {
-  if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) {
-    throw new Error(`Local WiFi printer (${ESP32_PRINTER_URL}) cannot be reached from an HTTPS page.`);
-  }
-
   let bytes;
   if (data instanceof Uint8Array) {
     bytes = data;
@@ -8987,7 +9066,6 @@ async function sendWifiData(data) {
 
 async function tryAutoConnectPrinter() {
   if (printerMode !== 'wifi') return false;
-  if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) return false;
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 3000);
@@ -8996,6 +9074,7 @@ async function tryAutoConnectPrinter() {
       cache: 'no-store'
     });
     clearTimeout(timeoutId);
+    wifiMixedContentBlockDetected = false;
     const status = await res.json();
     wifiPrinterFw = status.fw || 'v16';
     if (status.pin) wifiPrinterPin = String(status.pin);
@@ -9025,6 +9104,10 @@ async function tryAutoConnectPrinter() {
       return true;
     }
   } catch (err) {
+    if (isMixedContentEsp32Url(ESP32_PRINTER_URL) && isNetworkFetchError(err)) {
+      wifiMixedContentBlockDetected = true;
+      updatePrinterStatusUI();
+    }
     console.log('WiFi printer not available at startup:', err.message);
   }
   return false;
@@ -9044,6 +9127,7 @@ async function savePrinterIp() {
   }
   ESP32_PRINTER_URL = normalized;
   wifiPrinterFw = '';
+  wifiMixedContentBlockDetected = false;
   localStorage.setItem('esp32_printer_ip', normalized);
   input.value = normalized.replace(/^https?:\/\//i, '');
   syncPrinterAPI();
@@ -9077,10 +9161,8 @@ async function handleScanPrinters() {
   `;
 
   try {
-    if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) {
-      throw new Error(`Local WiFi printer (${ESP32_PRINTER_URL}) cannot be accessed while the POS is open over HTTPS.`);
-    }
     const res = await fetch(`${ESP32_PRINTER_URL}/bt/scan`, { cache: 'no-store' });
+    wifiMixedContentBlockDetected = false;
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || 'Scan failed');
@@ -9129,10 +9211,11 @@ async function handleScanPrinters() {
     });
     results.innerHTML = html;
   } catch (err) {
+    const friendlyMsg = formatWifiFetchError(err, 'Scan failed');
     results.innerHTML = `
       <div style="text-align: center; padding: 18px; color: #dc2626;">
         <div style="font-weight:600;">Scan failed</div>
-        <div style="font-size: 0.82rem; margin-top:4px;">${escapeHtml(err.message)}</div>
+        <div style="font-size: 0.82rem; margin-top:4px;">${escapeHtml(friendlyMsg)}</div>
       </div>
     `;
   } finally {
@@ -9194,10 +9277,6 @@ async function confirmManualPair() {
   if (confirmBtn) confirmBtn.disabled = true;
 
   try {
-    if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) {
-      throw new Error(`Local WiFi printer (${ESP32_PRINTER_URL}) cannot be accessed over HTTPS.`);
-    }
-
     const res = await fetch(`${ESP32_PRINTER_URL}/bt/pair`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -9205,6 +9284,7 @@ async function confirmManualPair() {
       cache: 'no-store'
     });
     const rawPairText = await res.text();
+    wifiMixedContentBlockDetected = false;
     let data = {};
     try { data = JSON.parse(rawPairText); } catch (e) {}
     if (!res.ok || !data.ok) {
@@ -9229,8 +9309,9 @@ async function confirmManualPair() {
       `Successfully paired with ${wifiPrinterName}\n\nMAC: ${wifiPrinterMac}\n\nThe ESP32 will auto-connect to this printer on boot.`
     );
   } catch (err) {
-    setPrinterModalStatus('❌', 'Pair Failed', err.message, '#ef4444');
-    await showAlertModal('Pair Failed', `${err.message}\n\nCheck the PIN and try again.`);
+    const friendlyMsg = formatWifiFetchError(err, 'Pair failed');
+    setPrinterModalStatus('❌', 'Pair Failed', friendlyMsg, '#ef4444');
+    await showAlertModal('Pair Failed', `${friendlyMsg}\n\nCheck the PIN and try again.`);
   } finally {
     if (confirmBtn) confirmBtn.disabled = false;
   }
@@ -9245,10 +9326,6 @@ async function handleForgetPrinter() {
 
   setPrinterModalStatus('🔄', 'Forgetting...', 'Clearing saved printer from ESP32', '#ef4444');
   try {
-    if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) {
-      throw new Error(`Local WiFi printer (${ESP32_PRINTER_URL}) cannot be accessed over HTTPS.`);
-    }
-
     try {
       await fetch(`${ESP32_PRINTER_URL}/bt/disconnect`, { method: 'POST', cache: 'no-store' });
     } catch (e) {}
@@ -9261,6 +9338,7 @@ async function handleForgetPrinter() {
       throw new Error(`/bt/forget returned HTTP ${forgetRes.status}`);
     }
 
+    wifiMixedContentBlockDetected = false;
     wifiPrinterConnected = false;
     wifiPrinterMac = '';
     wifiPrinterName = '';
@@ -9270,8 +9348,9 @@ async function handleForgetPrinter() {
 
     await showAlertModal('Forgotten', 'Saved printer has been cleared from the ESP32 bridge.');
   } catch (err) {
-    setPrinterModalStatus('❌', 'Forget Failed', err.message, '#ef4444');
-    await showAlertModal('Error', `Failed to forget printer: ${err.message}`);
+    const friendlyMsg = formatWifiFetchError(err, 'Could not reach ESP32');
+    setPrinterModalStatus('❌', 'Forget Failed', friendlyMsg, '#ef4444');
+    await showAlertModal('Error', `Failed to forget printer: ${friendlyMsg}`);
   }
 }
 
@@ -9283,10 +9362,8 @@ async function handleResetEsp32Wifi() {
   if (!confirmed) return;
 
   try {
-    if (isBlockedMixedContentEsp32Url(ESP32_PRINTER_URL)) {
-      throw new Error(`Local WiFi printer (${ESP32_PRINTER_URL}) cannot be accessed over HTTPS.`);
-    }
-    await fetch(`${ESP32_PRINTER_URL}/wifi/reset`, { method: 'POST', cache: 'no-store' }).catch(() => {});
+    await fetch(`${ESP32_PRINTER_URL}/wifi/reset`, { method: 'POST', cache: 'no-store' });
+    wifiMixedContentBlockDetected = false;
     wifiPrinterConnected = false;
     wifiPrinterMac = '';
     wifiPrinterName = '';
@@ -9295,7 +9372,8 @@ async function handleResetEsp32Wifi() {
     syncPrinterAPI();
     await showAlertModal('ESP32 Restarting', 'WiFi credentials cleared. Connect to "UL-POS PRINTER AUTOCONNECT" and open http://192.168.4.1 to set up WiFi.');
   } catch (err) {
-    await showAlertModal('Reset Failed', err.message || 'Could not reach ESP32.');
+    const friendlyMsg = formatWifiFetchError(err, 'Could not reach ESP32.');
+    await showAlertModal('Reset Failed', friendlyMsg);
   }
 }
 
@@ -22293,7 +22371,100 @@ syncPrinterAPI();
 refreshReceiptLogoUI();
 
 console.log('✅ POS system initialized with Supabase');
+
+// ==================== PWA INSTALL & OFFLINE STATUS ====================
+(function initPwaUi() {
+  let deferredInstallPrompt = null;
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/.test((window.navigator.userAgent || '').toLowerCase());
+
+  const headerInstallBtn = document.getElementById('pwaInstallHeaderBtn');
+  const offlineBanner = document.getElementById('pwaOfflineBanner');
+  const iosModal = document.getElementById('pwaIosInstallModal');
+  const iosCloseBtn = document.getElementById('closePwaIosInstallModalBtn');
+
+  function updateInstallButtons() {
+    if (!headerInstallBtn) return;
+    if (isStandalone) {
+      headerInstallBtn.style.display = 'none';
+      return;
+    }
+    if (deferredInstallPrompt) {
+      headerInstallBtn.textContent = '📲 Install App';
+      headerInstallBtn.style.display = 'inline-flex';
+    } else if (isIOS) {
+      headerInstallBtn.textContent = '📲 Install on iOS';
+      headerInstallBtn.style.display = 'inline-flex';
+    } else {
+      headerInstallBtn.style.display = 'none';
+    }
+  }
+
+  function updateOfflineBanner() {
+    if (!offlineBanner) return;
+    offlineBanner.style.display = navigator.onLine ? 'none' : 'flex';
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updateInstallButtons();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (headerInstallBtn) headerInstallBtn.style.display = 'none';
+  });
+
+  headerInstallBtn?.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        if (headerInstallBtn) headerInstallBtn.style.display = 'none';
+      }
+      return;
+    }
+    if (isIOS && iosModal) {
+      iosModal.style.display = 'flex';
+    }
+  });
+
+  iosCloseBtn?.addEventListener('click', () => {
+    if (iosModal) iosModal.style.display = 'none';
+  });
+  iosModal?.addEventListener('click', (e) => {
+    if (e.target === iosModal) iosModal.style.display = 'none';
+  });
+
+  window.addEventListener('online', updateOfflineBanner);
+  window.addEventListener('offline', updateOfflineBanner);
+
+  updateInstallButtons();
+  updateOfflineBanner();
+})();
 </script>
+
+<!-- Offline Mode Indicator -->
+<div id="pwaOfflineBanner" class="pwa-offline-banner" role="status" aria-live="polite">
+  <span class="pwa-offline-dot"></span>
+  <span>Offline Mode — Cached data is being used.</span>
+</div>
+
+<!-- iOS Install Guide Modal -->
+<div id="pwaIosInstallModal" class="modal-overlay" style="display: none;">
+  <div class="modal-container" style="max-width: 380px;">
+    <div class="modal-title">Install on iPhone / iPad</div>
+    <p style="font-size: 0.92rem; color: #475569; line-height: 1.55; margin-bottom: 16px;">
+      1. Tap the <strong>Share</strong> button in the Safari toolbar.<br>
+      2. Scroll down and tap <strong>Add to Home Screen</strong>.
+    </p>
+    <button type="button" id="closePwaIosInstallModalBtn" class="modal-btn modal-btn-primary" style="width: 100%;">Close</button>
+  </div>
+</div>
 
 </body>
 </html>
